@@ -258,8 +258,11 @@ main > .section.summary + .section {
 .edu-meta {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 4px;
+}
+
+.edu-meta > .edu-year::before {
+  content: " - ";
 }
 
 .edu-year {
