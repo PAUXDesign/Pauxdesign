@@ -75,7 +75,7 @@ body {
   gap: 16px;
   align-items: end;
   padding-bottom: 22px;
-  margin-bottom: 26px;
+  margin-bottom: 36px;
   border-bottom: 1.5px solid var(--dark);
   position: relative;
 }
@@ -131,6 +131,10 @@ body {
 .section { margin-bottom: 24px; }
 .section:last-child { margin-bottom: 0; }
 
+body .body {
+  margin-top: 10px;
+}
+
 .section-label {
   font-size: 6.5pt;
   font-weight: 700;
@@ -150,9 +154,13 @@ body {
   font-weight: 400;
 }
 
-.summary strong {
+ .summary strong {
   color: var(--dark);
   font-weight: 600;
+}
+
+main > .section.summary + .section {
+  margin-top: 32px;
 }
 
 /* EXPERIENCE */
@@ -228,7 +236,7 @@ body {
 }
 
 /* SIDEBAR */
-.sidebar .section { margin-bottom: 22px; }
+.sidebar .section { margin-bottom: 30px; }
 
 /* EDUCATION */
 .edu-item { margin-bottom: 12px; }
@@ -247,6 +255,13 @@ body {
   font-weight: 400;
 }
 
+.edu-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .edu-year {
   font-size: 7.5pt;
   color: #aaa8be;
@@ -258,15 +273,16 @@ body {
   justify-content: space-between;
   align-items: center;
   font-size: 8.5pt;
-  margin-bottom: 7px;
+  margin-bottom: 12px;
 }
 
 .lang-name { color: var(--dark); font-weight: 500; }
 .lang-level { color: var(--mid); font-weight: 400; font-size: 8pt; }
 
 /* SKILLS */
-.skill-group { margin-bottom: 13px; }
+.skill-group { margin-bottom: 18px; }
 .skill-group:last-child { margin-bottom: 0; }
+.skill-group-label { margin-bottom: 8px; }
 
 .skill-group-label {
   font-size: 7pt;
@@ -350,7 +366,8 @@ body {
 
       <section class="section summary">
         <div class="section-label">Profile</div>
-        <p>Specialised in <strong>AI-driven B2B SaaS and mobile products,</strong> with experience designing end-to-end user experiences for compliance, enterprise management and consumer apps. Experience in UX research, information architecture and scalable design systems. Works closely with product, engineering and stakeholders to translate complex business and regulatory requirements into intuitive, user-centered solutions with measurable impact.</p>
+        <p>Specialising in end-to-end digital product design, with experience across B2B SaaS, AI-powered applications and consumer products. Skilled in UX research, product strategy, information architecture, interaction design and scalable design systems.</p>
+        <p style="margin-top: 10px;">Experienced in translating complex business and user needs into intuitive, functional digital experiences across web and mobile. Strong collaborator, working closely with product, engineering and stakeholders to shape products from discovery through to delivery.</p>
       </section>
 
       <section class="section">
@@ -374,7 +391,7 @@ body {
         <div class="role">
           <div class="role-header">
             <span class="role-company">Data Hatch</span>
-            <span class="role-date">Jun 2024 – 2026</span>
+            <span class="role-date">Mar 2025 – Sept 2026</span>
           </div>
           <div class="role-title">Product Designer - Freelance</div>
           <ul>
@@ -383,7 +400,6 @@ body {
             <li>Translated regulatory and operational requirements into scalable, user-centred design — balancing legal constraints with intuitive interaction patterns.</li>
             <li>Collaborated closely with PMs, developers and stakeholders to align business goals, technical constraints and UX decisions throughout the full product lifecycle.</li>
           </ul>
-          <p class="role-note">Visual designs confidential — case study available on request.</p>
         </div>
 
         <hr class="role-divider">
@@ -413,20 +429,26 @@ body {
 
         <div class="edu-item">
           <div class="edu-degree">Bachelor's in Graphic Design</div>
-          <div class="edu-school">Instituto CEPEC</div>
-          <div class="edu-year">2010</div>
+          <div class="edu-meta">
+            <div class="edu-school">Instituto CEPEC</div>
+            <div class="edu-year">2010</div>
+          </div>
         </div>
 
         <div class="edu-item">
           <div class="edu-degree">UX/UI Design</div>
-          <div class="edu-school">Coderhouse</div>
-          <div class="edu-year">2023 · Certification</div>
+          <div class="edu-meta">
+            <div class="edu-school">Coderhouse</div>
+            <div class="edu-year">2023</div>
+          </div>
         </div>
 
         <div class="edu-item">
           <div class="edu-degree">UI &amp; Prototype</div>
-          <div class="edu-school">Coderhouse</div>
-          <div class="edu-year">2024 · Certification</div>
+          <div class="edu-meta">
+            <div class="edu-school">Coderhouse</div>
+            <div class="edu-year">2024</div>
+          </div>
         </div>
       </section>
 
@@ -445,28 +467,26 @@ body {
 
       <!-- SKILLS LAST -->
       <section class="section">
-        <div class="section-label">Skills</div>
+        <div class="section-label">SKILLS</div>
 
         <div class="skill-group">
-          <div class="skill-group-label">Design</div>
+          <div class="skill-group-label">Product Design</div>
           <div class="tags">
-            <span class="tag">UX / UI</span>
-            <span class="tag">End-to-end product</span>
-            <span class="tag">Wireframing</span>
+            <span class="tag">End-to-end Product Design</span>
+            <span class="tag">UX/UI Design</span>
+            <span class="tag">Interaction Design</span>
             <span class="tag">Prototyping</span>
-            <span class="tag">Visual design</span>
-            <span class="tag">Design systems</span>
-            <span class="tag">Mobile (iOS)</span>
+            <span class="tag">Design Systems</span>
           </div>
         </div>
 
         <div class="skill-group">
           <div class="skill-group-label">Research</div>
           <div class="tags">
-            <span class="tag">User research</span>
-            <span class="tag">Info architecture</span>
-            <span class="tag">Usability testing</span>
-            <span class="tag">A/B testing</span>
+            <span class="tag">User Research</span>
+            <span class="tag">Information Architecture</span>
+            <span class="tag">Usability Testing</span>
+            <span class="tag">A/B Testing</span>
           </div>
         </div>
 
@@ -475,8 +495,8 @@ body {
           <div class="tags">
             <span class="tag">B2B SaaS</span>
             <span class="tag">Enterprise</span>
-            <span class="tag">Compliance</span>
-            <span class="tag">AI products</span>
+            <span class="tag">AI Products</span>
+            <span class="tag">Consumer Apps</span>
           </div>
         </div>
 
@@ -488,13 +508,10 @@ body {
             <span class="tag">Framer</span>
             <span class="tag">Adobe CC</span>
             <span class="tag">Maze</span>
-            <span class="tag">Notion</span>
             <span class="tag">Jira</span>
-            <span class="tag new">Claude AI</span>
-            <span class="tag new">Cursor</span>
-            <span class="tag new">HTML / CSS</span>
-          </div>
-        </div>
+            <span class="tag">Notion</span>
+            <span class="tag">Claude</span>
+            <span class="tag">Cursor</span>
           </div>
         </div>
 

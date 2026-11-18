@@ -549,7 +549,7 @@ input, textarea { font-family: inherit; color: inherit; }
 /* ── KPI GRID ── */
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
   margin-bottom: 22px;
 }
@@ -5273,6 +5273,12 @@ button.proj-gallery-item {
   .tb-mobile-toggle { display: inline-flex; }
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   .row { grid-template-columns: 1fr; }
+  .background-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .background-experience .exp-row {
+    grid-template-columns: 118px minmax(0, 1fr);
+  }
   .row-overview > .card-activity {
     height: auto;
   }
@@ -5335,6 +5341,25 @@ button.proj-gallery-item {
 
 /* Project cards: 2×2 from small tablets up; single column only on narrow phones */
 @media (max-width: 639px) {
+  .background-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px;
+  }
+  .background-about { padding: 20px 18px !important; }
+  .background-experience .exp-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 6px;
+    padding: 16px 18px;
+  }
+  .background-experience .exp-role,
+  .background-experience .exp-row > div:nth-child(2),
+  .background-experience .exp-dates {
+    grid-column: 1;
+  }
+  .background-experience .exp-dates {
+    grid-row: auto;
+    margin-top: 2px;
+  }
   .proj-grid:not(.list) { grid-template-columns: minmax(0, 1fr); }
   .proj-grid.list .pcard { grid-template-columns: minmax(0, 1fr); }
   .featured-thumb {
@@ -5492,11 +5517,12 @@ button.proj-gallery-item {
   font-weight: 400;
 }
 .hero-role {
-  margin-top: 8px;
+  margin-top: 4px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(19px, 2.2vw, 27px);
-  letter-spacing: -0.03em;
+  font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   color: var(--accent);
 }
 .hero-positioning {
@@ -5505,27 +5531,6 @@ button.proj-gallery-item {
   line-height: 1.7;
   color: var(--mid);
   max-width: 540px;
-}
-.hero-focus {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
-}
-.hero-focus-chip {
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding: 0 12px;
-  border-radius: var(--pill);
-  background: #fff;
-  border: 1px solid var(--border2);
-  font-family: var(--font-display);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--dark);
 }
 .hero-strip--identity {
   align-items: center;
@@ -5543,6 +5548,49 @@ button.proj-gallery-item {
 }
 #experience.section-block {
   margin-bottom: 42px;
+}
+.background-row {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: stretch;
+}
+.row-overview > .card.background-about {
+  height: 100%;
+  min-height: 0;
+  justify-content: flex-start;
+  align-self: stretch;
+  padding: 22px 24px;
+}
+.background-about-title {
+  margin-bottom: 10px;
+}
+.background-card-head {
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.background-card-head + .exp-row {
+  border-top: none;
+}
+.background-experience {
+  height: 100%;
+}
+.background-experience .exp-row {
+  grid-template-columns: 118px minmax(0, 1fr) auto;
+  gap: 10px 14px;
+  padding: 12px 14px;
+}
+.background-experience .exp-dates {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  padding-top: 3px;
+}
+.background-experience .exp-desc {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.45;
 }
 .section-head {
   display: flex;
@@ -5564,10 +5612,10 @@ button.proj-gallery-item {
 .section-head h2 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(24px, 2.8vw, 34px);
-  letter-spacing: -0.5px;
+  font-size: clamp(22px, 2vw, 28px);
+  letter-spacing: -0.02em;
   color: var(--dark);
-  line-height: 1.2;
+  line-height: 1.15;
 }
 .section-head p {
   font-size: 13.5px;
@@ -5680,6 +5728,12 @@ button.proj-gallery-item {
 @media (max-width: 1100px) {
   .selected-grid { grid-template-columns: 1fr 1fr; }
   .selected-grid .featured:first-child { grid-column: 1 / -1; }
+  .background-row { grid-template-columns: minmax(0, 1fr) !important; }
+  .background-about {
+    height: auto;
+    justify-content: flex-start;
+  }
+  .background-experience { height: auto; }
 }
 @media (max-width: 980px) {
   .exp-row {
@@ -5702,6 +5756,33 @@ button.proj-gallery-item {
   .view.active { animation: none; }
   .sb-av-dot, .tb-pill.live .dot { animation: none; }
   .kpi-spark { display: none; }
+}
+
+/* Background: final responsive overrides */
+@media (max-width: 1100px) {
+  .background-row.row-overview {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .background-about {
+    height: auto;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 639px) {
+  .background-row.row-overview {
+    gap: 12px;
+  }
+  .background-experience.exp-list .exp-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 16px 18px;
+  }
+  .background-experience.exp-list .exp-dates {
+    order: 3;
+    margin-top: 2px;
+  }
 }
 </style>
 </head>
@@ -5778,11 +5859,6 @@ button.proj-gallery-item {
         <span data-availability="pill">Available · </span>
       </div>
 
-      <div class="tb-pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <span class="tb-clock" id="clock">--:--:--</span>
-        <span style="color: var(--mid)">London</span>
-      </div>
 
       <a class="tb-avatar" href="#about" data-action="goto-about" title="Paula Alonso · About me" aria-label="Open About me">
         <img src="/Public/Images/paula.PNG" alt="Paula Alonso" onerror="this.style.display='none'">
@@ -5799,12 +5875,7 @@ button.proj-gallery-item {
             <p class="hero-greet-tag" id="time-greet">Product Designer · London</p>
             <h1 class="hero-name">Paula Alonso</h1>
             <p class="hero-role">Product Designer</p>
-            <p class="hero-positioning">I turn complex problems, workflows and information into clear product experiences across SaaS, mobile and AI.</p>
-            <div class="hero-focus" aria-label="Product areas">
-              <span class="hero-focus-chip">SaaS</span>
-              <span class="hero-focus-chip">Mobile</span>
-              <span class="hero-focus-chip">AI</span>
-            </div>
+            <p class="hero-positioning">I turn complex problems, workflows and information into intuitive product experiences across SaaS, web and mobile.</p>
           </div>
           <div class="hero-quick">
             <a class="btn btn-dark" href="#work" data-action="goto-work">
@@ -5832,10 +5903,10 @@ button.proj-gallery-item {
         <div class="kpi-grid" aria-label="Proof points">
           <div class="kpi">
             <div class="kpi-head">
-              <span class="kpi-label">Experience</span>
               <div class="kpi-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
               </div>
+              <span class="kpi-label">Experience</span>
             </div>
             <div class="kpi-value" data-target="5"><span data-num>0</span><sup>+</sup></div>
             <div class="kpi-foot">
@@ -5847,40 +5918,25 @@ button.proj-gallery-item {
 
           <div class="kpi">
             <div class="kpi-head">
-              <span class="kpi-label">Product types</span>
               <div class="kpi-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
               </div>
+              <span class="kpi-label">Product types</span>
             </div>
-            <div class="kpi-value kpi-value--text">SaaS · Mobile · AI</div>
+            <div class="kpi-value kpi-value--text">SaaS · Web · Mobile</div>
             <div class="kpi-foot">
               <span class="kpi-trend flat">B2B + B2C</span>
-              <span>Complex digital products, not a single niche</span>
+              <span>Enterprise platforms, AI-powered products and consumer applications.</span>
             </div>
             <svg class="kpi-spark" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#7059DC" stroke-opacity="0.52" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="0,28 25,24 50,26 75,18 100,20 125,12 150,14 175,8 200,10"/><polyline fill="url(#kpi-spark-fill)" stroke="none" points="0,28 25,24 50,26 75,18 100,20 125,12 150,14 175,8 200,10 200,36 0,36"/></svg>
           </div>
 
           <div class="kpi">
             <div class="kpi-head">
-              <span class="kpi-label">Domains</span>
-              <div class="kpi-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
-              </div>
-            </div>
-            <div class="kpi-value kpi-value--text">Compliance · EdTech · Jobs</div>
-            <div class="kpi-foot">
-              <span class="kpi-trend flat">Shipped work</span>
-              <span>Enterprise systems and consumer apps</span>
-            </div>
-            <svg class="kpi-spark" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#7059DC" stroke-opacity="0.52" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="0,30 25,28 50,22 75,24 100,16 125,18 150,10 175,12 200,6"/><polyline fill="url(#kpi-spark-fill)" stroke="none" points="0,30 25,28 50,22 75,24 100,16 125,18 150,10 175,12 200,6 200,36 0,36"/></svg>
-          </div>
-
-          <div class="kpi">
-            <div class="kpi-head">
-              <span class="kpi-label">Working from</span>
               <div class="kpi-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               </div>
+              <span class="kpi-label">Working from</span>
             </div>
             <div class="kpi-value kpi-value--text">London · Remote</div>
             <div class="kpi-foot">
@@ -5972,74 +6028,53 @@ button.proj-gallery-item {
           </div>
         </div>
 
-        <!-- Experience -->
-        <div class="section-block" id="experience">
-          <div class="section-head">
-            <div>
-              <div class="section-kicker">Background</div>
-              <h2>Experience</h2>
-            </div>
-          </div>
-          <div class="exp-list">
-            <div class="exp-row">
-              <div class="exp-role">Founder &amp; Freelance Designer</div>
-              <div>
-                <div class="exp-company">Paux Design</div>
-                <p class="exp-desc">End-to-end digital products across mobile and web — discovery, research, prototyping and delivery, with independent client management.</p>
-              </div>
-              <div class="exp-dates">2021 – Present</div>
-            </div>
-            <div class="exp-row">
-              <div class="exp-role">Product Designer</div>
-              <div>
-                <div class="exp-company">Data Hatch</div>
-                <p class="exp-desc">End-to-end product design for a compliance-driven enterprise SaaS spanning GDPR, HR, occupational health, operations and training.</p>
-              </div>
-              <div class="exp-dates">Jun 2024 – Sep 2026</div>
-            </div>
-            <div class="exp-row">
-              <div class="exp-role">Product Designer</div>
-              <div>
-                <div class="exp-company">Mila AI</div>
-                <p class="exp-desc">Led UX/UI for an AI-powered language learning iOS app — core flows, prototypes and visual standards through to handoff.</p>
-              </div>
-              <div class="exp-dates">Nov 2024 – Mar 2025</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- About (compact, after work) -->
+        <!-- Background -->
         <div class="section-block" id="about">
           <div class="section-head">
             <div>
-              <div class="section-kicker">About</div>
+              <div class="section-kicker">Background</div>
               <h2>Designing products with intention</h2>
             </div>
           </div>
-          <div class="row row-overview">
-            <div class="card" style="padding:22px 24px;">
-              <p style="font-size:13px; line-height:1.5; color:var(--mid);">Product designer with 5+ years across graphic design, UX/UI and people operations. I start with users and the organisation — who decides, where the friction is, what will actually get built — then turn that into clear product structure.</p>
-              <p style="font-size:13px; line-height:1.5; color:var(--mid); margin-top:12px;">I work on <strong style="color:var(--dark); font-weight:600">AI-driven B2B SaaS, enterprise tools and mobile products</strong> — complex systems where good UX has real impact. Visual craft, systems thinking, and how organisations actually run.</p>
-            </div>
-            <div class="card card-activity">
-              <div class="card-head">
-                <div class="card-title">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 8-6-16-3 8H2"/></svg>
-                  Recent highlights
-                </div>
-                <span class="card-action">2023–25</span>
+          <div class="row row-overview background-row">
+            <div class="card background-about">
+              <div class="card-title background-about-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                About me
               </div>
-              <div class="activity">
-                <div class="act-item">
-                  <div class="act-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
-                  <div class="act-text">Designed <strong>10 modules</strong> of an enterprise compliance SaaS — GDPR, HR, occupational health, training. <span class="meta">Data Hatch.</span></div>
-                  <div class="act-time">2025</div>
+              <p style="font-size:13px; line-height:1.5; color:var(--mid);">I'm a Product Designer with 5+ years of experience across graphic design, UX/UI and people operations. I approach product design by understanding both the users and the organisation — how people work, where friction exists, what the constraints are, and what can realistically be built.</p>
+              <p style="font-size:13px; line-height:1.5; color:var(--mid); margin-top:12px;">I work across <strong style="color:var(--dark); font-weight:600">B2B SaaS, enterprise platforms, AI-powered products and mobile applications</strong>, turning complex problems into clear, intuitive experiences. My approach combines visual craft, systems thinking and a practical understanding of how organisations operate.</p>
+            </div>
+            <div class="exp-list background-experience" id="experience">
+              <div class="background-card-head">
+                <div class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+                  Experience
                 </div>
-                <div class="act-item">
-                  <div class="act-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg></div>
-                  <div class="act-text">Led UX/UI for <strong>Mila AI</strong>, redesigning its language learning experience around visible personalisation, adaptive progression and purposeful practice. <span class="meta">iOS · AI personalisation.</span></div>
-                  <div class="act-time">2025</div>
+              </div>
+              <div class="exp-row">
+                <div class="exp-role">Founder &amp; Freelance Designer</div>
+                <div>
+                  <div class="exp-company">Paux Design</div>
+                  <p class="exp-desc">End-to-end digital products across mobile and web — discovery, research, prototyping and delivery, with independent client management.</p>
                 </div>
+                <div class="exp-dates">2021 – Present</div>
+              </div>
+              <div class="exp-row">
+                <div class="exp-role">Product Designer</div>
+                <div>
+                  <div class="exp-company">Data Hatch</div>
+                  <p class="exp-desc">End-to-end product design for a compliance-driven enterprise SaaS spanning GDPR, HR, occupational health, operations and training.</p>
+                </div>
+                <div class="exp-dates">Mar 2025 - Sep 2026</div>
+              </div>
+              <div class="exp-row">
+                <div class="exp-role">Product Designer</div>
+                <div>
+                  <div class="exp-company">Mila AI</div>
+                  <p class="exp-desc">Led UX/UI for an AI-powered language learning iOS app — core flows, prototypes and visual standards through to handoff.</p>
+                </div>
+                <div class="exp-dates">Nov 2024 – Mar 2025</div>
               </div>
             </div>
           </div>
@@ -6051,7 +6086,7 @@ button.proj-gallery-item {
             <div class="card-head">
               <div class="card-title">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
-                Industries shipped to
+                Industry
               </div>
             </div>
             <div class="card-body">
@@ -6184,7 +6219,7 @@ button.proj-gallery-item {
           <div class="hero-identity">
             <div class="hero-greet-tag">About me · Paula Alonso</div>
             <h1 class="hero-name">Designing products <em>with intention.</em></h1>
-            <p class="hero-positioning">Product designer with 5+ years across graphic design, UX/UI and people operations. I bring a rare mix of visual craft, systems thinking and organisational understanding to AI, SaaS and mobile products.</p>
+
           </div>
           <div class="hero-quick">
             <a class="btn btn-outline" href="/portfolio/paula_alonso_cv.html" target="_blank" rel="noopener">
@@ -6227,9 +6262,9 @@ button.proj-gallery-item {
                 <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12h.01M15 12h.01M9 16c1.5 1.5 4.5 1.5 6 0"/></svg></div>
                 <h3>How I think</h3>
               </div>
-              <p>Most designers open Figma and start with the interface. I start with the users and the organisation: who makes the decisions, where the friction is, what the constraints are, and what will actually get built.</p>
-              <p>I focus on <strong>AI-driven B2B SaaS, enterprise tools and mobile products</strong> — the kind of complex systems where good UX has real impact and bad UX has real consequences.</p>
-              <p>My background in <strong>graphic design and people operations</strong> shapes how I work: visual craft, systems thinking, and a deep understanding of how organisations actually run.</p>
+              <p>Good product design goes beyond the interface. It starts with understanding the problem, the people involved and the systems behind it.</p>
+              <p>I look at how decisions are made, where workflows break down and how business needs, user expectations and technical constraints intersect. From there, I translate complexity into structured, usable solutions.</p>
+              <p>My background in graphic design and people operations gives me a broader perspective on product design — combining visual sensitivity with an understanding of human behaviour, organisational dynamics and the systems people work within.</p>
             </div>
 
             <div class="block">
@@ -6246,14 +6281,14 @@ button.proj-gallery-item {
                   </div>
                 </div>
                 <div class="tl-item">
-                  <div class="tl-year">2024 → 2026</div>
+                  <div class="tl-year">Mar 2025 – Sep 2026</div>
                   <div class="tl-body">
                     <h4>Data Hatch · Product Designer (Freelance)</h4>
                     <p>Leading end-to-end product design for a compliance-driven enterprise SaaS spanning GDPR, HR, occupational health, business operations and training modules. Defined product architecture, role-based access, and translated regulatory requirements into scalable user-centred design.</p>
                   </div>
                 </div>
                 <div class="tl-item">
-                  <div class="tl-year">2024–26</div>
+                  <div class="tl-year">Nov 2024 – Mar 2025</div>
                   <div class="tl-body">
                     <h4>Mila AI · Product Designer</h4>
                     <p>Led UX/UI for an AI-powered language learning iOS app. Redesigned core flows, wireframes and prototypes to make personalisation, learning progression and practice more visible. Evaluated the experience through exploratory usability testing with existing web app users; the app was approximately 85% developed and did not launch.</p>
