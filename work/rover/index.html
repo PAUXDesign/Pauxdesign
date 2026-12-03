@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="/Public/Images/icon.png" type="image/png">
+<link rel="icon" href="../../Public/Images/icon.png" type="image/png">
 <title>Rover Redesign — UX Case Study — Paux Design</title>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Manrope:wght@300;400;500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=13">
+<link rel="stylesheet" href="../../styles.css?v=13">
 <style>
 
 /* ── VIEW TOGGLE ── */
@@ -362,44 +362,15 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
 </head>
 <body>
 
-<nav>
-  <div class="nav-inner" id="site-nav">
-    <div class="nav-brand">
-      <a href="/"><img class="nav-brand-logo" src="/Public/Images/logo-name.png" alt="Paux Design"></a>
-    </div>
-    <ul class="nav-links" aria-label="Primary">
-      <li><a href="/#about">About</a></li>
-      <li><a href="/#services">Services</a></li>
-      <li><a href="/work/">Work</a></li>
-      <li><a href="/contact/">Contact</a></li>
-    </ul>
-    <div class="nav-cta">
-      <a href="/contact/" class="btn btn-dark nav-cta-btn" style="padding:12px 18px;">Let's talk</a>
-      <button type="button" class="nav-hamburger" id="navHamburger" onclick="toggleMobileNav()" aria-label="Open menu" aria-expanded="false" aria-controls="navMobileOverlay">
-        <span class="nav-hamburger-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
-    </div>
-  </div>
-</nav>
-
-<div class="nav-mobile-overlay" id="navMobileOverlay">
-  <a href="/#about" onclick="closeMobileNav()">About</a>
-  <a href="/#services" onclick="closeMobileNav()">Services</a>
-  <a href="/work/" onclick="closeMobileNav()">Work</a>
-  <a href="/contact/" onclick="closeMobileNav()">Contact</a>
-  <div class="nav-mobile-divider"></div>
-  <a href="/contact/" onclick="closeMobileNav()" class="btn btn-dark nav-mobile-cta">Let's talk</a>
-</div>
-
 <div class="cs-page">
 
   <!-- ── Hero ── -->
   <div class="cs-hero">
     <div class="container">
       <nav class="case-breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
+        <a href="../../index.html">Home</a>
         <span class="sep">/</span>
-        <a href="/work/">Work</a>
+        <a href="../index.html#work">Work</a>
         <span class="sep">/</span>
         <span class="current" aria-current="page">Rover</span>
       </nav>
@@ -436,7 +407,7 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
 
   <!-- Hero cover -->
   <div class="cs-hero-cover">
-    <img src="/Public/Images/rover.png" alt="Rover.com — search redesign before and after">
+    <img src="../../Public/Images/rover.png" alt="Rover.com — search redesign before and after">
   </div>
 
   <!-- Sticky index -->
@@ -520,7 +491,7 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
 
   <!-- Mockup: search before/after -->
   <div class="cs-mockup-full full-only">
-    <img src="/Public/Images/mejroa4.png" alt="Rover — search before and after">
+    <img src="../../Public/Images/mejroa4.png" alt="Rover — search before and after">
     <div class="cs-mockup-caption">
       <span class="cs-mockup-label">Search — before &amp; after</span>
       <p>Left: original sidebar with filter overload. Right: persistent top bar filters, curated top 5 recommendations, map integrated cleanly.</p>
@@ -765,7 +736,7 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
 
   <!-- Mockup: dashboard before/after -->
   <div class="cs-mockup-full full-only">
-    <img src="/Public/Images/rover-before-after.png" alt="Rover — dashboard before and after">
+    <img src="../../Public/Images/rover-before-after.png" alt="Rover — dashboard before and after">
     <div class="cs-mockup-caption">
       <span class="cs-mockup-label">Dashboard — before &amp; after</span>
       <p>Original: bookings buried in a cluttered single view. Redesigned: clear tabs — Bookings, Track your pets, Past bookings — with status and actions visible at a glance.</p>
@@ -781,11 +752,11 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
 
       <div class="cs-img-grid">
         <div class="cs-img-grid-item">
-          <img src="/Public/Images/rover-ia-old.png" alt="Task 1 — Find your active booking and see its status">
+          <img src="../../Public/Images/rover-ia-old.png" alt="Task 1 — Find your active booking and see its status">
           <div class="cs-img-grid-caption">Task 1 — Where do you find your active booking?</div>
         </div>
         <div class="cs-img-grid-item">
-          <img src="/Public/Images/rover-ia-new.png" alt="Task 2 — Your pet is with the sitter — find out how they're doing">
+          <img src="../../Public/Images/rover-ia-new.png" alt="Task 2 — Your pet is with the sitter — find out how they're doing">
           <div class="cs-img-grid-caption">Task 2 — Where do you find information about your pet?</div>
         </div>
       </div>
@@ -796,7 +767,7 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
       <p class="cs-text">Before moving to high-fidelity, I mapped the two primary tasks through wireflows — connecting screens to user decisions and validating the restructured IA before building the UI.</p>
 
       <div class="cs-img-block">
-        <img src="/Public/Images/rover-wireflows.png" alt="Wireflows — task 1 and task 2">
+        <img src="../../Public/Images/rover-wireflows.png" alt="Wireflows — task 1 and task 2">
         <div class="cs-img-block-caption">Wireflows — Task 1 (booking a sitter) and Task 2 (checking pet status)</div>
       </div>
     </div>
@@ -834,7 +805,7 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
 
   <!-- Mockup: search redesigned -->
   <div class="cs-mockup-full">
-    <img src="/Public/Images/rover-search.png" alt="Rover — redesigned search">
+    <img src="../../Public/Images/rover-search.png" alt="Rover — redesigned search">
     <div class="cs-mockup-caption">
       <span class="cs-mockup-label">Search — redesigned</span>
       <p>Filters in the top bar, visible from first interaction. Top 5 recommendations ranked by review. Map integrated alongside results — not competing with them.</p>
@@ -849,7 +820,7 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
       <p class="cs-text">When a booking is active, sitters log daily updates — food portions, exercise, potty breaks, medicine and photos. Owners see a live timeline from the dashboard without needing to message the sitter directly. The feature closes the post-booking trust gap that surveys and reviews consistently identified.</p>
 
       <div class="cs-img-block" style="margin-top: 24px;">
-        <img src="/Public/Images/rover-pettracker.png" alt="Pet Tracker feature — food, exercise, potty breaks, medicine, photos">
+        <img src="../../Public/Images/rover-pettracker.png" alt="Pet Tracker feature — food, exercise, potty breaks, medicine, photos">
         <div class="cs-img-block-caption">Pet Tracker — sitters log food, exercise, potty breaks, medicine and photos daily</div>
       </div>
     </div>
@@ -902,7 +873,7 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
       <p class="cs-text">Two rounds of testing validated the redesign. Round 1 — Zoom, 5 existing Rover users — tested the prototype against the two primary tasks. Round 2 — Maze, 12 non-users — validated whether first-time visitors could navigate the restructured IA without prior knowledge of the platform.</p>
 
       <div class="cs-img-block">
-        <img src="/Public/Images/rover-testing.png" alt="Remote usability testing results">
+        <img src="../../Public/Images/rover-testing.png" alt="Remote usability testing results">
         <div class="cs-img-block-caption">Remote testing — 5 users, 2 tasks. Task 1: 5/5 (avg 1 min 15 sec). Task 2: 5/5 (avg 20 sec to Pet Tracker).</div>
       </div>
 
@@ -972,7 +943,7 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
           <h2 class="cta-big-headline">Need a <em>research-led</em> designer?</h2>
           <p class="cta-big-sub">From user surveys to tree testing to high-fidelity UI — I run the full UX process so your product is built on evidence, not assumptions.</p>
           <div class="cta-btn-row">
-            <a href="/contact/" class="btn btn-white" style="padding:14px 36px">Let's talk</a>
+            <a href="../../contact/index.html" class="btn btn-white" style="padding:14px 36px">Let's talk</a>
           </div>
         </div>
       </div>
@@ -983,7 +954,7 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">
-      <a href="/"><img src="/Public/Images/logo.png" alt="Paux Design"></a>
+      <a href="../../index.html"><img src="../../Public/Images/logo.png" alt="Paux Design"></a>
       <p class="footer-brand-name">PAUX Design</p>
       <p class="footer-brand-tagline">Product Designer for high-growth startups &amp; digital products. London · Remote.</p>
       <p class="footer-brand-email"><a href="mailto:contact@pauxdesign.uk">contact@pauxdesign.uk</a></p>
@@ -991,16 +962,16 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
     <div class="footer-sitemap">
       <div class="footer-sitemap-label">Site map</div>
       <div class="footer-sitemap-grid">
-        <a href="/#about">About</a>
-        <a href="/work/">Work</a>
-        <a href="/#services">Services</a>
-        <a href="/#faq">FAQ</a>
-        <a href="/#process">Process</a>
-        <a href="/contact/">Contact</a>
-        <a href="/work/enterprise-saas/">Enterprise SaaS</a>
-        <a href="/work/mila-ai/">Mila AI</a>
-        <a href="/work/joblink/">JobLink</a>
-        <a href="/work/rover/">Rover</a>
+        <a href="../../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../../index.html#services">Services</a>
+        <a href="../../index.html#faq">FAQ</a>
+        <a href="../../index.html#process">Process</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../enterprise-saas/index.html">Enterprise SaaS</a>
+        <a href="../mila-ai/index.html">Mila AI</a>
+        <a href="../joblink/index.html">JobLink</a>
+        <a href="index.html">Rover</a>
       </div>
     </div>
     <div class="footer-right">
@@ -1021,22 +992,6 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
 </footer>
 
 <script>
-function toggleMobileNav() {
-  const btn = document.getElementById('navHamburger');
-  const overlay = document.getElementById('navMobileOverlay');
-  const isOpen = overlay.classList.contains('open');
-  btn.classList.toggle('open', !isOpen);
-  overlay.classList.toggle('open', !isOpen);
-  btn.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
-  document.body.style.overflow = isOpen ? '' : 'hidden';
-}
-function closeMobileNav() {
-  const btn = document.getElementById('navHamburger');
-  btn.classList.remove('open');
-  btn.setAttribute('aria-expanded', 'false');
-  document.getElementById('navMobileOverlay').classList.remove('open');
-  document.body.style.overflow = '';
-}
 function initReveal() {
   const els = document.querySelectorAll('.reveal, .reveal-fade, .reveal-scale');
   const ob = new IntersectionObserver((entries) => {
@@ -1048,12 +1003,6 @@ window.addEventListener('load', () => {
   document.querySelectorAll('.reveal, .reveal-scale, .reveal-fade').forEach(el => el.classList.add('visible'));
   initReveal();
 });
-(() => {
-  const nav = document.getElementById('site-nav');
-  if (!nav) return;
-  const s = () => nav.classList.toggle('nav--scrolled', window.scrollY > 8);
-  s(); window.addEventListener('scroll', s, { passive: true });
-})();
 (function initCtaStack() {
   const wraps = [...document.querySelectorAll('.cta-scroll-wrap')];
   if (!wraps.length) return;
