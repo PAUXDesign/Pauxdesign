@@ -3233,11 +3233,15 @@ body {
   overflow: visible;
 }
 #page-home::before {
+  border-radius: inherit;
   background-image:
     radial-gradient(rgba(112, 89, 220, 0.143) 0.8px, transparent 0.9px),
     radial-gradient(110% 100% at 50% 100%, rgba(203, 206, 250, 0.54), transparent 62%);
   background-size: 18px 18px, 100% 100%;
   opacity: 1;
+}
+#page-home > footer {
+  background: transparent;
 }
 .figma-section-frame {
   --figma-section-side-padding: 32px;

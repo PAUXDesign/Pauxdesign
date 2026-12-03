@@ -203,6 +203,225 @@ body.work-listing-page::before {
     height: 32px;
   }
 }
+.work-listing-page #work .work-intro-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding: 24px 28px;
+  border: 1px solid var(--border2);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 26px rgba(38, 30, 72, 0.045);
+}
+.work-listing-page #work .work-intro-card h2 {
+  max-width: 780px;
+  margin: 0 0 14px;
+  font-size: clamp(22px, 2.2vw, 30px);
+}
+.work-listing-page #work .work-intro-card .sub {
+  max-width: 900px;
+  margin: 0;
+}
+.work-listing-page #work .work-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 18px 0 0;
+}
+.work-listing-page #work .work-featured > .wcard {
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(38, 30, 72, 0.045);
+}
+.work-listing-page #work .work-featured > .wcard:first-child {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: clamp(340px, 52vh, 480px);
+}
+.work-listing-page #work .work-featured .wthumb,
+.work-listing-page #work .work-row .wthumb {
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background-color: #eef0fb;
+}
+.work-listing-page #work .work-featured .wthumb {
+  background-size: contain;
+  background-position: center;
+}
+.work-listing-page #work .work-featured > .wcard:first-child .wthumb {
+  border-left: 1px solid rgba(112, 89, 220, 0.09);
+}
+.work-listing-page #work .work-featured .wcbody,
+.work-listing-page #work .work-row .wcbody {
+  padding: 20px;
+  justify-content: flex-start;
+}
+.work-listing-page #work .work-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.work-listing-page #work .work-row .wcard {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 0;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(38, 30, 72, 0.045);
+}
+.work-listing-page #work .work-row .wthumb {
+  order: -1;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid rgba(112, 89, 220, 0.09);
+  background-size: cover;
+  background-position: center;
+}
+.work-listing-page #work .wc-tags {
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.work-listing-page #work .wc-tag {
+  padding: 4px 9px;
+  font-size: 9.5px;
+}
+.work-listing-page #work .wc-title {
+  margin-bottom: 12px;
+  font-size: clamp(20px, 2vw, 26px);
+}
+.work-listing-page #work .wc-desc {
+  margin-bottom: 22px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.work-listing-page #work .wc-metrics {
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.work-listing-page #work .wc-mn {
+  font-size: 22px;
+}
+.work-listing-page #work .wc-ml {
+  font-size: 12px;
+}
+.work-panel-backdrop {
+  position: fixed;
+  z-index: 400;
+  inset: 0;
+  background: rgba(26, 22, 43, 0.34);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+body.page-grid-bg > #workPanelBackdrop {
+  position: fixed;
+  z-index: 400;
+}
+.work-panel-backdrop[hidden] {
+  display: none;
+}
+.work-panel-backdrop.is-open {
+  opacity: 1;
+}
+.work-panel {
+  position: fixed;
+  z-index: 401;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  width: min(760px, calc(100vw - 32px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border2);
+  border-radius: 22px;
+  background: var(--bg-soft);
+  box-shadow: 0 24px 80px rgba(26, 22, 43, 0.24);
+  transform: translateX(calc(100% + 24px));
+  transition: transform 280ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+body.page-grid-bg > #workPanel {
+  position: fixed;
+  z-index: 401;
+}
+.work-listing-page.work-panel-open {
+  overflow: hidden;
+}
+.work-panel.is-open {
+  transform: translateX(0);
+}
+.work-panel-head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.96);
+}
+.work-panel-kicker {
+  color: var(--accent);
+  font: 9px/1.4 var(--font-meta);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.work-panel-head h2 {
+  margin: 3px 0 0;
+  font-size: 17px;
+}
+.work-panel-close {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--dark);
+}
+.work-panel-close svg {
+  width: 16px;
+  height: 16px;
+}
+.work-panel-frame {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  border: 0;
+  background: var(--bg);
+}
+@media (max-width: 900px) {
+  .work-listing-page #work .work-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .work-listing-page #work .work-featured > .wcard:first-child {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    min-height: 0;
+  }
+  .work-listing-page #work .work-featured .wthumb {
+    order: -1;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-bottom: 1px solid rgba(112, 89, 220, 0.09);
+  }
+  .work-listing-page #work .work-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-panel {
+    inset: 8px;
+    width: auto;
+    border-radius: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-panel,
+  .work-panel-backdrop {
+    transition: none;
+  }
+}
 </style>
 </head>
 <body class="page-grid-bg work-listing-page">
@@ -256,15 +475,18 @@ body.work-listing-page::before {
         <span class="sep">/</span>
         <span class="current" aria-current="page">Work</span>
       </nav>
-      <div class="label">Selected work</div>
-      <div class="cs-title">Work that moved metrics</div>
-      <p class="cs-subtitle" style="margin-bottom:0">Each project tackles a real user problem, with outcomes grounded in the evidence available.</p>
+      <div class="work-intro-card">
+        <div class="work-intro-copy">
+          <h2>A closer look at my work</h2>
+          <p class="sub">Product experiences shaped around real user needs, with outcomes grounded in the evidence available.</p>
+        </div>
+      </div>
       <div class="work-featured">
-        <div class="wcard" onclick="window.location.href='enterprise-saas/index.html'">
+        <div class="wcard" data-work-url="enterprise-saas/index.html" data-work-title="Enterprise compliance platform" role="button" tabindex="0" aria-label="Open case study: Enterprise compliance platform">
           <div class="wcbody">
             <div class="wc-tags"><span class="wc-tag ac">Enterprise SaaS</span><span class="wc-tag ac">Lead Designer</span><span class="wc-tag">2024–2025</span></div>
-            <div class="wc-title">Compliance &amp; Business Management Platform</div>
-            <p class="wc-desc">850 rows of Excel and dense legal documents → an enterprise SaaS non-technical users navigate with confidence. GDPR, HR, occupational health, training and more.</p>
+            <div class="wc-title">Enterprise compliance platform</div>
+            <p class="wc-desc">Simplifying complex workflows for enterprise teams.</p>
             <div class="wc-metrics">
               <div><div class="wc-mn">10</div><div class="wc-ml">Modules designed</div></div>
               <div><div class="wc-mn">850+</div><div class="wc-ml">Excel rows replaced</div></div>
@@ -273,11 +495,13 @@ body.work-listing-page::before {
           </div>
           <div class="wthumb t1" role="img" aria-label="Enterprise SaaS dashboard preview"></div>
         </div>
-        <div class="wcard" onclick="window.location.href='mila-ai/index.html'">
+      </div>
+      <div class="work-row">
+        <div class="wcard" data-work-url="mila-ai/index.html" data-work-title="Mila AI — Adaptive Language Learning" role="button" tabindex="0" aria-label="Open case study: Mila AI — Adaptive Language Learning">
           <div class="wcbody">
             <div class="wc-tags"><span class="wc-tag bl">AI · Mobile</span><span class="wc-tag bl">iOS</span><span class="wc-tag">2024</span></div>
             <div class="wc-title">Mila AI — Adaptive Language Learning</div>
-            <p class="wc-desc">Transformed a conversational AI web app into a mobile-first learning experience, making personalisation visible through guided onboarding, an evolving roadmap and purposeful practice. Exploratory testing indicated faster task completion and clearer understanding of the product's value.</p>
+            <p class="wc-desc">A personalized learning experience powered by AI.</p>
             <div class="wc-metrics">
               <div><div class="wc-mn">85%</div><div class="wc-ml">Developed · not launched</div></div>
               <div><div class="wc-mn">3</div><div class="wc-ml">Adaptive learning touchpoints</div></div>
@@ -286,13 +510,11 @@ body.work-listing-page::before {
           </div>
           <div class="wthumb t2" role="img" aria-label="Mila AI app preview"></div>
         </div>
-      </div>
-      <div class="work-row">
-        <div class="wcard" onclick="window.location.href='joblink/index.html'">
+        <div class="wcard" data-work-url="joblink/index.html" data-work-title="JobLink — Multi-Profile Job Search" role="button" tabindex="0" aria-label="Open case study: JobLink — Multi-Profile Job Search">
           <div class="wcbody">
             <div class="wc-tags"><span class="wc-tag gr">UX Research</span><span class="wc-tag gr">Mobile</span><span class="wc-tag">2023</span></div>
             <div class="wc-title">JobLink — Multi-Profile Job Search</div>
-            <p class="wc-desc">43% of job seekers apply across 2+ industries. Full UX research, A/B testing and iOS design for a smarter job app that respects their time.</p>
+            <p class="wc-desc">A smarter way to find the right opportunities.</p>
             <div class="wc-metrics">
               <div><div class="wc-mn">60%</div><div class="wc-ml">Task success rate</div></div>
               <div><div class="wc-mn">98%</div><div class="wc-ml">Rated intuitive</div></div>
@@ -301,7 +523,7 @@ body.work-listing-page::before {
           </div>
           <div class="wthumb t3" role="img" aria-label="JobLink app preview"></div>
         </div>
-        <div class="wcard" onclick="window.location.href='rover/index.html'">
+        <div class="wcard" data-work-url="rover/index.html" data-work-title="Rover.com — Pet Care Marketplace Redesign" role="button" tabindex="0" aria-label="Open case study: Rover.com — Pet Care Marketplace Redesign">
           <div class="wcbody">
             <div class="wc-tags"><span class="wc-tag bl">UX Research</span><span class="wc-tag bl">Web</span><span class="wc-tag">2023</span></div>
             <div class="wc-title">Rover.com — Pet Care Marketplace Redesign</div>
@@ -374,6 +596,19 @@ body.work-listing-page::before {
   </div>
 </footer>
 </main>
+<div class="work-panel-backdrop" id="workPanelBackdrop" hidden></div>
+<aside class="work-panel" id="workPanel" role="dialog" aria-modal="true" aria-labelledby="workPanelTitle" aria-hidden="true">
+  <div class="work-panel-head">
+    <div>
+      <div class="work-panel-kicker">Case study</div>
+      <h2 id="workPanelTitle">Selected work</h2>
+    </div>
+    <button class="work-panel-close" id="workPanelClose" type="button" aria-label="Close case study">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <iframe class="work-panel-frame" id="workPanelFrame" title="Case study details" src="about:blank"></iframe>
+</aside>
 <script>
 function toggleMobileNav() {
   const btn = document.getElementById('navHamburger');
@@ -391,7 +626,54 @@ function closeMobileNav() {
   document.getElementById('navMobileOverlay').classList.remove('open');
   document.body.style.overflow = '';
 }
+let lastWorkTrigger = null;
+const workPanel = document.getElementById('workPanel');
+const workPanelBackdrop = document.getElementById('workPanelBackdrop');
+const workPanelFrame = document.getElementById('workPanelFrame');
+const workPanelTitle = document.getElementById('workPanelTitle');
+
+function openWorkPanel(url, title, trigger) {
+  if (!workPanel || !workPanelBackdrop || !workPanelFrame || !workPanelTitle || !url) return;
+  lastWorkTrigger = trigger;
+  workPanelTitle.textContent = title;
+  workPanelFrame.src = url;
+  workPanelBackdrop.hidden = false;
+  document.body.classList.add('work-panel-open');
+  workPanel.setAttribute('aria-hidden', 'false');
+  requestAnimationFrame(() => {
+    workPanelBackdrop.classList.add('is-open');
+    workPanel.classList.add('is-open');
+    document.getElementById('workPanelClose')?.focus();
+  });
+}
+
+function closeWorkPanel() {
+  if (!workPanel || !workPanelBackdrop || !workPanelFrame || !workPanel.classList.contains('is-open')) return;
+  workPanel.classList.remove('is-open');
+  workPanelBackdrop.classList.remove('is-open');
+  workPanel.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('work-panel-open');
+  window.setTimeout(() => {
+    if (!workPanel.classList.contains('is-open')) {
+      workPanelFrame.src = 'about:blank';
+      workPanelBackdrop.hidden = true;
+    }
+  }, 300);
+  if (lastWorkTrigger instanceof HTMLElement) lastWorkTrigger.focus();
+}
+
+document.querySelectorAll('#work .wcard[data-work-url]').forEach((card) => {
+  card.addEventListener('click', () => openWorkPanel(card.dataset.workUrl, card.dataset.workTitle || 'Selected work', card));
+  card.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    openWorkPanel(card.dataset.workUrl, card.dataset.workTitle || 'Selected work', card);
+  });
+});
+document.getElementById('workPanelClose')?.addEventListener('click', closeWorkPanel);
+workPanelBackdrop?.addEventListener('click', closeWorkPanel);
 document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && workPanel?.classList.contains('is-open')) closeWorkPanel();
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
     event.preventDefault();
     window.location.href = '/?search=1';
