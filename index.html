@@ -2279,9 +2279,9 @@ h1 em { font-style: italic; color: var(--accent); font-weight: 600; }
   transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
 }
 .wcard:hover {
-  border-color: rgba(112, 89, 220, 0.18);
-  box-shadow: 0 10px 32px rgba(112, 89, 220, 0.1);
-  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 15px 32px rgba(73, 57, 143, 0.1);
+  transform: translateY(-5px);
 }
 .wcbody {
   padding: 36px 36px 36px 40px;
@@ -2358,7 +2358,7 @@ h1 em { font-style: italic; color: var(--accent); font-weight: 600; }
   font-family: var(--font-meta);
   font-size: 13px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--primary);
   margin-top: auto;
   transition: gap 0.22s ease, color 0.2s ease;
 }
@@ -2377,15 +2377,15 @@ h1 em { font-style: italic; color: var(--accent); font-weight: 600; }
   overflow: hidden;
   border-left: 1px solid rgba(112, 89, 220, 0.09);
   background-color: #eef0fb;
-  background-size: cover;
+  background-size: auto 100%;
   background-position: center top;
   background-repeat: no-repeat;
   min-height: 260px;
-  opacity: 0.85;
+  opacity: 0.90;
   transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .wcard:hover .wthumb { opacity: 1; transform: scale(1.02); }
-.wthumb.t1 { background-image: url('Public/Images/dashboard-saas.png'); }
+.wthumb.t1 { background-image: url('Public/Images/card.jpeg'); }
 .wthumb.t2 { background-image: url('Public/Images/mila.png'); }
 .wthumb.t3 { background-image: url('Public/Images/Joblink-card.png'); }
 
@@ -2961,7 +2961,7 @@ footer {
     transform: none;
   }
   .wcard:hover .wthumb { transform: none; }
-  .wcbody { padding: 24px 20px 28px; }
+  .wcbody { padding: 24px 20px 28px; } 
   .wc-metrics { grid-template-columns: 1fr; }
 
   .hero-mobile-cards {
@@ -3727,7 +3727,7 @@ body {
   aspect-ratio: auto;
   min-height: 0;
   border: 0;
-  background-size: contain;
+  background-size: auto 100%;
   background-position: center;
   background-color: #eef0fb;
 }
