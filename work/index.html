@@ -42,7 +42,7 @@ body.work-listing-page::before {
 .work-page-surface .work {
   background: transparent;
 }
-.work-listing-page nav {
+.work-listing-page > nav {
   top: 14px;
   padding: 0 18px;
   pointer-events: none;
@@ -207,11 +207,11 @@ body.work-listing-page::before {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 32px;
-  padding: 24px 28px;
-  border: 1px solid var(--border2);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 8px 26px rgba(38, 30, 72, 0.045);
+  padding: 0 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .work-listing-page #work .work-intro-card h2 {
   max-width: 780px;
@@ -250,6 +250,9 @@ body.work-listing-page::before {
 }
 .work-listing-page #work .work-featured > .wcard:first-child .wthumb {
   border-left: 1px solid rgba(112, 89, 220, 0.09);
+  background-image: url('../Public/Images/card.jpeg');
+  background-size: auto 100%;
+  background-position: center top;
 }
 .work-listing-page #work .work-featured .wcbody,
 .work-listing-page #work .work-row .wcbody {
@@ -324,18 +327,17 @@ body.page-grid-bg > #workPanelBackdrop {
 .work-panel {
   position: fixed;
   z-index: 401;
-  top: 16px;
-  right: 16px;
-  bottom: 16px;
+  inset: 0;
   display: flex;
-  width: min(760px, calc(100vw - 32px));
+  width: 100vw;
+  height: 100dvh;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--border2);
-  border-radius: 22px;
+  border: 0;
+  border-radius: 0;
   background: var(--bg-soft);
-  box-shadow: 0 24px 80px rgba(26, 22, 43, 0.24);
-  transform: translateX(calc(100% + 24px));
+  box-shadow: none;
+  transform: translateX(100%);
   transition: transform 280ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 body.page-grid-bg > #workPanel {
@@ -411,9 +413,9 @@ body.page-grid-bg > #workPanel {
     grid-template-columns: minmax(0, 1fr);
   }
   .work-panel {
-    inset: 8px;
-    width: auto;
-    border-radius: 16px;
+    inset: 0;
+    width: 100vw;
+    border-radius: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -432,7 +434,7 @@ body.page-grid-bg > #workPanel {
       <ul class="nav-links" aria-label="Primary">
         <li><a href="../index.html#about">About</a></li>
         <li><a href="../index.html#services">Services</a></li>
-        <li><a href="index.html#work" aria-current="page">Work</a></li>
+        <li><a href="/work" aria-current="page">Work</a></li>
         <li><a href="../contact/index.html">Contact</a></li>
       </ul>
     </div>
@@ -460,7 +462,7 @@ body.page-grid-bg > #workPanel {
 <div class="nav-mobile-overlay" id="navMobileOverlay">
   <a href="../index.html#about" onclick="closeMobileNav()">About</a>
   <a href="../index.html#services" onclick="closeMobileNav()">Services</a>
-  <a href="index.html#work" onclick="closeMobileNav()">Work</a>
+  <a href="/work" onclick="closeMobileNav()">Work</a>
   <a href="../contact/index.html" onclick="closeMobileNav()">Contact</a>
   <div class="nav-mobile-divider"></div>
   <a href="../contact/index.html" onclick="closeMobileNav()" class="btn btn-dark nav-mobile-cta">Let's talk</a>
@@ -471,7 +473,7 @@ body.page-grid-bg > #workPanel {
   <section class="work" id="work">
     <div class="container">
       <nav class="work-breadcrumb" aria-label="Breadcrumb">
-        <a href="../index.html">Home</a>
+        <a href="/">Home</a>
         <span class="sep">/</span>
         <span class="current" aria-current="page">Work</span>
       </nav>
@@ -546,7 +548,7 @@ body.page-grid-bg > #workPanel {
       <p class="more-ui-sub">A small gallery of interface explorations and product screens.</p>
       <div class="more-ui-grid">
         <div class="more-ui-item"><img src="../Public/Images/food.png" alt="Mobile app UI Recipes"></div>
-        <div class="more-ui-item"><img src="../Public/Images/website.png" alt="Website Restaurant"></div>
+        <div class="more-ui-item"><img src="/__l5e/assets-v1/9916818e-a0af-4170-8ab6-052a433135db/website.png" alt="Website Restaurant"></div>
         <div class="more-ui-item"><img src="../Public/Images/app.png" alt="Learning mobile app"></div>
         <div class="more-ui-item"><img src="../Public/Images/web.png" alt="Ciudadania Italiana CHE website"></div>
         <div class="more-ui-item"><img src="../Public/Images/tiny.png" alt="Food tracker-Tiny Bite-mobile app"></div>
@@ -568,15 +570,15 @@ body.page-grid-bg > #workPanel {
       <div class="footer-sitemap-label">Site map</div>
       <div class="footer-sitemap-grid">
         <a href="../index.html#about">About</a>
-        <a href="index.html#work">Work</a>
+        <a href="/work">Work</a>
         <a href="../index.html#services">Services</a>
         <a href="../index.html#faq">FAQ</a>
         <a href="../index.html#process">Process</a>
         <a href="../contact/index.html">Contact</a>
-        <a href="enterprise-saas/index.html">Enterprise SaaS</a>
-        <a href="mila-ai/index.html">Mila AI</a>
-        <a href="joblink/index.html">JobLink</a>
-        <a href="rover/index.html">Rover</a>
+        <a href="/work/enterprise-saas">Enterprise SaaS</a>
+        <a href="/work/mila-ai">Mila AI</a>
+        <a href="/work/joblink">JobLink</a>
+        <a href="/work/rover">Rover</a>
       </div>
     </div>
     <div class="footer-right">
@@ -631,12 +633,20 @@ const workPanel = document.getElementById('workPanel');
 const workPanelBackdrop = document.getElementById('workPanelBackdrop');
 const workPanelFrame = document.getElementById('workPanelFrame');
 const workPanelTitle = document.getElementById('workPanelTitle');
+const workPanelCards = [...document.querySelectorAll('#work .wcard[data-work-url]')];
 
-function openWorkPanel(url, title, trigger) {
-  if (!workPanel || !workPanelBackdrop || !workPanelFrame || !workPanelTitle || !url) return;
+function workCardForPath(pathname) {
+  const match = pathname.match(/^\/work\/([^/]+)\/?$/);
+  if (!match) return null;
+  return workPanelCards.find((card) => card.dataset.workUrl?.split('/')[0] === match[1]) || null;
+}
+
+function showWorkPanel(card, trigger = card) {
+  if (!workPanel || !workPanelBackdrop || !workPanelFrame || !workPanelTitle) return;
   lastWorkTrigger = trigger;
-  workPanelTitle.textContent = title;
-  workPanelFrame.src = url;
+  workPanelTitle.textContent = card.dataset.workTitle || 'Selected work';
+  const frameUrl = card.dataset.workUrl;
+  if (frameUrl && workPanelFrame.getAttribute('src') !== frameUrl) workPanelFrame.src = frameUrl;
   workPanelBackdrop.hidden = false;
   document.body.classList.add('work-panel-open');
   workPanel.setAttribute('aria-hidden', 'false');
@@ -647,7 +657,7 @@ function openWorkPanel(url, title, trigger) {
   });
 }
 
-function closeWorkPanel() {
+function hideWorkPanel() {
   if (!workPanel || !workPanelBackdrop || !workPanelFrame || !workPanel.classList.contains('is-open')) return;
   workPanel.classList.remove('is-open');
   workPanelBackdrop.classList.remove('is-open');
@@ -662,7 +672,29 @@ function closeWorkPanel() {
   if (lastWorkTrigger instanceof HTMLElement) lastWorkTrigger.focus();
 }
 
-document.querySelectorAll('#work .wcard[data-work-url]').forEach((card) => {
+function openWorkPanel(url, title, trigger) {
+  const card = workPanelCards.find((item) => item.dataset.workUrl === url);
+  if (!card) return;
+  const slug = card.dataset.workUrl?.split('/')[0];
+  if (slug && window.location.pathname !== `/work/${slug}`) {
+    window.history.pushState({ workCase: slug }, '', `/work/${slug}`);
+  }
+  showWorkPanel(card, trigger);
+}
+
+function closeWorkPanel() {
+  if (!workPanel?.classList.contains('is-open')) return;
+  if (workCardForPath(window.location.pathname)) {
+    if (window.history.state?.workCase) {
+      window.history.back();
+      return;
+    }
+    window.history.replaceState(null, '', '/work');
+  }
+  hideWorkPanel();
+}
+
+workPanelCards.forEach((card) => {
   card.addEventListener('click', () => openWorkPanel(card.dataset.workUrl, card.dataset.workTitle || 'Selected work', card));
   card.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -679,6 +711,13 @@ document.addEventListener('keydown', (event) => {
     window.location.href = '/?search=1';
   }
 });
+window.addEventListener('popstate', () => {
+  const card = workCardForPath(window.location.pathname);
+  if (card) showWorkPanel(card);
+  else hideWorkPanel();
+});
+const initialWorkCard = workCardForPath(window.location.pathname);
+if (initialWorkCard) showWorkPanel(initialWorkCard);
 (() => {
   const nav = document.getElementById('site-nav');
   if (!nav) return;

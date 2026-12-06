@@ -359,28 +359,27 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
   .cs-journey-steps-grid { grid-template-columns: 1fr !important; }
 }
 </style>
+<link rel="stylesheet" href="../case-studies.css?v=1">
+<meta name="description" content="A research-led redesign of Rover&#x27;s dashboard and search experience — reducing booking friction, surfacing pet updates, and introducing Pet Tracker as a new feature validated through two rounds of tree testing and remote usability sessions.">
+<meta property="og:title" content="Rover Redesign — UX Case Study — Paux Design">
+<meta property="og:description" content="A research-led redesign of Rover&#x27;s dashboard and search experience — reducing booking friction, surfacing pet updates, and introducing Pet Tracker as a new feature validated through two rounds of tree testing and remote usability sessions.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="case-study">
 
 <div class="cs-page">
 
   <!-- ── Hero ── -->
   <div class="cs-hero">
     <div class="container">
-      <nav class="case-breadcrumb" aria-label="Breadcrumb">
-        <a href="../../index.html">Home</a>
-        <span class="sep">/</span>
-        <a href="../index.html#work">Work</a>
-        <span class="sep">/</span>
-        <span class="current" aria-current="page">Rover</span>
-      </nav>
       <div class="cs-htags">
         <span class="cs-htag">UX Research</span>
         <span class="cs-htag">UX Writing</span>
         <span class="cs-htag">Web Redesign</span>
         <span class="cs-htag">Concept Project</span>
       </div>
-      <div class="cs-title">Rover.com — Redesigning Trust for Pet Owners</div>
+      <h1 class="cs-title">Rover.com — Redesigning Trust for Pet Owners</h1>
       <p class="cs-subtitle">A research-led redesign of Rover's dashboard and search experience — reducing booking friction, surfacing pet updates, and introducing Pet Tracker as a new feature validated through two rounds of tree testing and remote usability sessions.</p>
       <div class="cs-meta">
         <div><div class="cs-meta-label">Role</div><div class="cs-meta-value">UX Designer (end-to-end)</div></div>
@@ -406,11 +405,6 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
   </div>
 
   <!-- Hero cover -->
-  <div class="cs-hero-cover">
-    <img src="../../Public/Images/rover.png" alt="Rover.com — search redesign before and after">
-  </div>
-
-  <!-- Sticky index -->
   <div class="cs-index" aria-label="Case study navigation">
     <div class="cs-index-inner">
       <a class="cs-index-item" data-section="cs-metrics" href="#cs-metrics"><span class="cs-index-dot"></span><span class="cs-index-label">At a glance</span></a>
@@ -424,6 +418,13 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
       <a class="cs-index-item" data-section="cs-outcome" href="#cs-outcome"><span class="cs-index-dot"></span><span class="cs-index-label">Outcome</span></a>
     </div>
   </div>
+
+  <div class="cs-hero-cover">
+    <img src="../../Public/Images/rover.png" alt="Rover.com — search redesign before and after">
+  </div>
+
+  <!-- Sticky index -->
+  
 
   <div class="cs-layout">
   <div class="cs-body">
@@ -446,14 +447,14 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
 
     <!-- ── Overview ── -->
     <div class="cs-section" id="cs-overview">
-      <div class="cs-section-title">Overview</div>
+      <h2 class="cs-section-title">Overview</h2>
       <p class="cs-text">Rover.com connects pet owners with trusted sitters and dog walkers. The service itself was well-regarded — sitters were getting five-star reviews — but the platform experience was consistently criticised. Users struggled to navigate it confidently, and the post-booking experience left them with no visibility into how their pet was doing.</p>
       <p class="cs-text">This is a research-led redesign focused on three areas: the search and discovery experience, the dashboard, and Pet Tracker — a new feature proposed and validated entirely through user data. It also included a complete UX writing layer covering voice, tone and microcopy standards.</p>
     </div>
 
     <!-- ── The problem ── -->
     <div class="cs-section" id="cs-problem">
-      <div class="cs-section-title">The problem</div>
+      <h2 class="cs-section-title">The problem</h2>
       <div class="cs-quote">"The sitter was incredible. But the app is difficult to navigate — and once you book, you have no idea what's happening with your pet."</div>
 
       <p class="cs-text">Rover's core tension: a trusted service with an experience that undermined that trust. The anxiety didn't end at checkout — it started there.</p>
@@ -502,7 +503,7 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
 
     <!-- ── Research ── -->
     <div class="cs-section full-only" id="cs-research">
-      <div class="cs-section-title">Research &amp; discovery</div>
+      <h2 class="cs-section-title">Research &amp; discovery</h2>
       <p class="cs-text">The process moved through secondary research first — desk research, trend analysis, competitive benchmarking and heuristic analysis — before moving to primary research with actual users. The goal was to understand not just what was broken, but why users behaved the way they did.</p>
 
       <div class="cs-method-tags">
@@ -747,7 +748,7 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
 
     <!-- ── Information architecture ── -->
     <div class="cs-section full-only" id="cs-ia">
-      <div class="cs-section-title">Information architecture</div>
+      <h2 class="cs-section-title">Information architecture</h2>
       <p class="cs-text">Tree testing on the existing IA revealed a critical structural failure: only 8% of users reached bookings through the correct path, and "Track your pets" didn't exist as a concept at all. The root cause wasn't visual — it was structural. The dashboard wasn't organised around what users actually needed after booking.</p>
 
       <div class="cs-img-grid">
@@ -774,7 +775,7 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
 
     <!-- ── Design decisions ── -->
     <div class="cs-section" id="cs-decisions">
-      <div class="cs-section-title">Design decisions</div>
+      <h2 class="cs-section-title">Design decisions</h2>
       <p class="cs-text">Four decisions defined the redesign. Each came directly from the data — not intuition.</p>
 
       <div class="cs-steps">
@@ -816,7 +817,7 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
 
     <!-- Pet Tracker -->
     <div class="cs-section">
-      <div class="cs-section-title">Pet Tracker — the key feature</div>
+      <h2 class="cs-section-title">Pet Tracker — the key feature</h2>
       <p class="cs-text">When a booking is active, sitters log daily updates — food portions, exercise, potty breaks, medicine and photos. Owners see a live timeline from the dashboard without needing to message the sitter directly. The feature closes the post-booking trust gap that surveys and reviews consistently identified.</p>
 
       <div class="cs-img-block" style="margin-top: 24px;">
@@ -827,7 +828,7 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
 
     <!-- ── UX Writing ── -->
     <div class="cs-section full-only" id="cs-uxwriting">
-      <div class="cs-section-title">UX writing</div>
+      <h2 class="cs-section-title">UX writing</h2>
       <p class="cs-text">A platform that handles someone's pet can't afford ambiguous or generic copy. The tone needed to shift depending on context — warm and empathetic during discovery, clear and direct at high-stakes moments like payment and booking confirmation.</p>
 
       <p class="cs-text">I defined a complete writing system: a voice and tone matrix across three brand values (Empathy, Trust, Security), a tone spectrum mapped to the user journey, and a style guide covering every component type.</p>
@@ -869,7 +870,7 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
 
     <!-- ── Testing ── -->
     <div class="cs-section full-only" id="cs-testing">
-      <div class="cs-section-title">Usability testing</div>
+      <h2 class="cs-section-title">Usability testing</h2>
       <p class="cs-text">Two rounds of testing validated the redesign. Round 1 — Zoom, 5 existing Rover users — tested the prototype against the two primary tasks. Round 2 — Maze, 12 non-users — validated whether first-time visitors could navigate the restructured IA without prior knowledge of the platform.</p>
 
       <div class="cs-img-block">
@@ -900,7 +901,7 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
 
     <!-- ── Outcome ── -->
     <div class="cs-section" id="cs-outcome">
-      <div class="cs-section-title">Outcome</div>
+      <h2 class="cs-section-title">Outcome</h2>
 
       <div class="cs-insight">
         <div class="cs-insight-i">📊</div>
@@ -963,15 +964,15 @@ body.view-switching .cs-section, body.view-switching .cs-mockup-full { opacity: 
       <div class="footer-sitemap-label">Site map</div>
       <div class="footer-sitemap-grid">
         <a href="../../index.html#about">About</a>
-        <a href="../index.html#work">Work</a>
+        <a href="/work" target="_top">Work</a>
         <a href="../../index.html#services">Services</a>
         <a href="../../index.html#faq">FAQ</a>
         <a href="../../index.html#process">Process</a>
         <a href="../../contact/index.html">Contact</a>
-        <a href="../enterprise-saas/index.html">Enterprise SaaS</a>
-        <a href="../mila-ai/index.html">Mila AI</a>
-        <a href="../joblink/index.html">JobLink</a>
-        <a href="index.html">Rover</a>
+        <a href="/work/enterprise-saas" target="_top">Enterprise SaaS</a>
+        <a href="/work/mila-ai" target="_top">Mila AI</a>
+        <a href="/work/joblink" target="_top">JobLink</a>
+        <a href="/work/rover" target="_top">Rover</a>
       </div>
     </div>
     <div class="footer-right">
@@ -1091,5 +1092,6 @@ window.addEventListener('load', () => {
   });
 })();
 </script>
+<script src="../case-studies.js"></script>
 </body>
 </html>
