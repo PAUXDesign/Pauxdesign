@@ -641,12 +641,26 @@ function workCardForPath(pathname) {
   return workPanelCards.find((card) => card.dataset.workUrl?.split('/')[0] === match[1]) || null;
 }
 
+// Loading the iframe with location.replace keeps it out of the browser's
+// history, so Back always lands on the listing instead of a blank frame.
+let workPanelLoadedUrl = null;
+function setWorkPanelFrame(url) {
+  if (workPanelLoadedUrl === url) return;
+  workPanelLoadedUrl = url;
+  try {
+    if (workPanelFrame.contentWindow) workPanelFrame.contentWindow.location.replace(url);
+    else workPanelFrame.src = url;
+  } catch {
+    workPanelFrame.src = url;
+  }
+}
+
 function showWorkPanel(card, trigger = card) {
   if (!workPanel || !workPanelBackdrop || !workPanelFrame || !workPanelTitle) return;
   lastWorkTrigger = trigger;
   workPanelTitle.textContent = card.dataset.workTitle || 'Selected work';
   const frameUrl = card.dataset.workUrl;
-  if (frameUrl && workPanelFrame.getAttribute('src') !== frameUrl) workPanelFrame.src = frameUrl;
+  if (frameUrl) setWorkPanelFrame(frameUrl);
   workPanelBackdrop.hidden = false;
   document.body.classList.add('work-panel-open');
   workPanel.setAttribute('aria-hidden', 'false');
@@ -665,7 +679,7 @@ function hideWorkPanel() {
   document.body.classList.remove('work-panel-open');
   window.setTimeout(() => {
     if (!workPanel.classList.contains('is-open')) {
-      workPanelFrame.src = 'about:blank';
+      setWorkPanelFrame('about:blank');
       workPanelBackdrop.hidden = true;
     }
   }, 300);
@@ -684,14 +698,12 @@ function openWorkPanel(url, title, trigger) {
 
 function closeWorkPanel() {
   if (!workPanel?.classList.contains('is-open')) return;
+  // The cross closes on its own: no history.back(), which could leave the
+  // frame blank and force a second click.
+  hideWorkPanel();
   if (workCardForPath(window.location.pathname)) {
-    if (window.history.state?.workCase) {
-      window.history.back();
-      return;
-    }
     window.history.replaceState(null, '', '/work');
   }
-  hideWorkPanel();
 }
 
 workPanelCards.forEach((card) => {

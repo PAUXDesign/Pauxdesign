@@ -216,7 +216,7 @@ body.contact-page-body::before {
   margin: 0 auto;
 }
 .contact-card {
-  background: #ffffff;
+  background: transparent;
   border: 1px solid transparent;
   border-radius: 16px;
   box-shadow: none;
@@ -233,10 +233,21 @@ body.contact-page-body::before {
   border: 1px solid var(--border2);
   border-radius: inherit;
   pointer-events: none;
-  transform: scale(0, 0);
-  transform-origin: top left;
-  animation: contactFrameDraw 1.05s cubic-bezier(0.65, 0, 0.35, 1) 0.25s forwards;
+  clip-path: inset(0 100% 100% 0 round 16px);
+  animation: contactFrameDraw 1s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both;
 }
+.contact-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #ffffff;
+  clip-path: inset(0 100% 100% 0 round 16px);
+  animation: contactFrameDraw 1s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both;
+}
+.contact-card-inner { animation: contactContentIn 0.6s ease-out 1.05s both; }
+@keyframes contactContentIn { from { opacity: 0; } to { opacity: 1; } }
 .contact-frame-controls {
   position: absolute;
   z-index: 4;
@@ -297,7 +308,7 @@ body.contact-page-body::before {
   color: var(--accent);
   pointer-events: none;
   transform-origin: 2px 2px;
-  animation: contactCursorDraw 4.2s cubic-bezier(0.45, 0, 0.2, 1) 0.15s both;
+  animation: contactCursorDraw 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
 }
 .contact-editor-cursor svg {
   width: 30px;
@@ -313,18 +324,13 @@ body.contact-page-body::before {
   font: 600 12px/1 var(--font-sans);
 }
 @keyframes contactFrameDraw {
-  to { transform: scale(1, 1); }
+  to { clip-path: inset(0 0 0 0 round 16px); }
 }
 @keyframes contactCursorDraw {
-  0% { top: 0; left: 0; transform: scale(0.92); }
-  2% { top: 0; left: 0; transform: scale(0.88); }
-  27% { top: 0; left: calc(100% - 42px); transform: scale(1); }
-  29% { top: 0; left: calc(100% - 42px); transform: scale(0.88); }
-  52% { top: calc(100% - 46px); left: calc(100% - 42px); transform: scale(1); }
-  54% { top: calc(100% - 46px); left: calc(100% - 42px); transform: scale(0.88); }
-  77% { top: calc(100% - 46px); left: 0; transform: scale(1); }
-  79% { top: calc(100% - 46px); left: 0; transform: scale(0.88); }
-  100% { top: 0; left: 0; transform: scale(1); }
+  0% { top: 0; left: 0; transform: scale(0.9); }
+  44% { top: calc(100% - 4px); left: calc(100% - 4px); transform: scale(0.9); }
+  56% { top: calc(100% - 4px); left: calc(100% - 4px); transform: scale(1); }
+  100% { top: var(--cursor-rest-top, 27%); left: var(--cursor-rest-left, 64%); transform: scale(1); }
 }
 .contact-card-inner {
   position: relative;
@@ -775,10 +781,12 @@ body.contact-page-body::before {
   .contact-card-inner { padding: 22px 18px 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .contact-card::after {
-    transform: scale(1, 1);
+  .contact-card::after, .contact-card::before {
+    clip-path: none;
     animation: none;
   }
+  .contact-card-inner { animation: none; }
+  .contact-editor-cursor { top: var(--cursor-rest-top, 27%); left: var(--cursor-rest-left, 64%); }
   .contact-editor-cursor {
     animation: none;
   }
@@ -1653,7 +1661,7 @@ body.contact-page-body::before {
         <svg viewBox="0 0 32 38" fill="none">
           <path d="M2.5 2.2 29.7 18.1l-11.2 2.1-5.8 10.1L2.5 2.2Z" fill="currentColor" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
         </svg>
-        <span>You 👋</span>
+        <span>Paula</span>
       </div>
       <div class="contact-frame-controls" aria-hidden="true">
         <span class="contact-frame-label">#01_Contact</span>
