@@ -6614,14 +6614,13 @@ function openWorkPanel(url, title, trigger) {
 }
 function closeWorkPanel() {
   const panel = document.getElementById('workPanel');
+
   if (!panel?.classList.contains('is-open')) return;
+
   if (homeWorkCardForPath(window.location.pathname)) {
-    if (window.history.state?.workCase) {
-      window.history.back();
-      return;
-    }
     window.history.replaceState(null, '', '/');
   }
+
   hideHomeWorkPanel();
 }
 window.addEventListener('popstate', () => {
