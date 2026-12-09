@@ -1647,8 +1647,8 @@ h1 em { font-style: italic; color: var(--accent); font-weight: 600; }
   background-position: 65% center;
   background-size: auto 75%;
 }
-.wthumb.t2 { background-image: url('Public/Images/mila.png'); }
-.wthumb.t3 { background-image: url('Public/Images/Joblink-card.png'); }
+.wthumb.t2 { background-image: url('Public/Images/mila-card.jpeg'); }
+.wthumb.t3 { background-image: url('Public/Images/Joblink-card.jpeg'); }
 .wthumb.t4 {
   background-image: url('Public/Images/rover.png');
   background-position: right center;
