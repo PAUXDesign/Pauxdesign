@@ -3740,6 +3740,14 @@ body {
   scrollbar-width: thin;
   padding-bottom: 8px;
 }
+/* Measure the collapsed width without waiting for card transitions. */
+.playroom-gallery::before {
+  content: "";
+  position: absolute;
+  width: var(--playroom-peek);
+  visibility: hidden;
+  pointer-events: none;
+}
 .playroom-card {
   position: relative;
   flex: 0 0 var(--playroom-peek);
@@ -4562,16 +4570,24 @@ body {
   height: 34px;
   filter: drop-shadow(0 2px 3px rgba(38, 30, 72, 0.16));
 }
-.paux-cursor span {
+.paux-cursor-label {
   position: absolute;
   top: 34px;
   left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   padding: 5px 11px;
   border-radius: 999px;
   background: #22a447;
   color: #fff;
   font: 600 12px/1 var(--font-sans);
 }
+.paux-cursor-emoji { display: inline-block; }
+.paux-cursor-emoji.is-updated {
+  animation: reactionPop 300ms ease-out;
+}
+html.is-in-hero .paux-cursor { z-index: 430; }
 .user-reaction-trigger {
   position: fixed;
   z-index: 301;
@@ -4589,8 +4605,45 @@ body {
   color: #fff;
   cursor: pointer;
   font: 600 21px/1 var(--font-sans);
+  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 html.is-in-hero .user-reaction-trigger { display: grid; }
+.user-reaction-trigger:hover,
+.user-reaction-trigger:focus-visible {
+  box-shadow: 0 8px 24px rgba(22,139,57,0.35);
+}
+.user-reaction-icon { transition: transform 180ms ease; }
+.user-reaction-trigger:hover .user-reaction-icon,
+.user-reaction-trigger:focus-visible .user-reaction-icon { transform: scale(1.15); }
+.user-reaction-trigger:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.user-reaction-tooltip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--dark);
+  color: #fff;
+  font: 600 11px/1.2 var(--font-sans);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+}
+.user-reaction-trigger:hover .user-reaction-tooltip,
+.user-reaction-trigger:focus-visible .user-reaction-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+@keyframes reactionPop {
+  50% { transform: scale(1.4); }
+}
 .user-reaction-picker {
   position: fixed;
   z-index: 420;
@@ -4881,7 +4934,8 @@ body.work-panel-open {
   html.has-paux-cursor.is-in-home #page-home *:not(.figma-handle):not(.figma-frame-label),
   html.has-paux-cursor.is-in-home nav,
   html.has-paux-cursor.is-in-home nav *,
-  html.has-paux-cursor.is-in-home .user-reaction-trigger {
+  html.has-paux-cursor.is-in-home .user-reaction-trigger,
+  html.has-paux-cursor.is-in-home .user-reaction-picker button {
     cursor: none !important;
   }
   html.has-paux-cursor.is-in-home .paux-cursor {
@@ -5074,9 +5128,13 @@ body.work-panel-open {
   }
   .paux-cursor,
   .work-panel,
-  .work-panel-backdrop {
+  .work-panel-backdrop,
+  .user-reaction-trigger,
+  .user-reaction-icon,
+  .user-reaction-tooltip {
     transition: none;
   }
+  .paux-cursor-emoji.is-updated { animation: none; }
 }
 @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
   .hero-editor-cursor {
@@ -5991,9 +6049,9 @@ body.work-panel-open {
   <svg viewBox="0 0 32 38" fill="none">
     <path d="M2.5 2.2 29.7 18.1l-11.2 2.1-5.8 10.1L2.5 2.2Z" fill="currentColor" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
   </svg>
-  <span>You 👋</span>
+  <span class="paux-cursor-label">You <span class="paux-cursor-emoji" id="pauxCursorEmoji">👋</span></span>
 </div>
-<button class="user-reaction-trigger" id="userReactionTrigger" type="button" aria-label="Send a reaction">☺</button>
+<button class="user-reaction-trigger" id="userReactionTrigger" type="button" aria-label="Leave a reaction" aria-describedby="userReactionTooltip" aria-controls="userReactionPicker" aria-expanded="false"><span class="user-reaction-icon" aria-hidden="true">☺</span><span class="user-reaction-tooltip" id="userReactionTooltip" role="tooltip">Leave a reaction</span></button>
 <div class="user-reaction-picker" id="userReactionPicker" aria-label="Choose a reaction" hidden>
   <button type="button" aria-label="Send heart reaction">❤️</button>
   <button type="button" aria-label="Send wave reaction">👋</button>
@@ -6529,7 +6587,7 @@ function initFigmaSections() {
         return;
       }
       document.documentElement.classList.add('is-in-home');
-      cursor.style.transform = `translate3d(${event.clientX + 12}px, ${event.clientY + 12}px, 0)`;
+      cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
     }, { passive: true });
     window.addEventListener('pointerleave', () => {
       document.documentElement.classList.remove('is-in-home');
@@ -6738,14 +6796,18 @@ function initPlayroom() {
   gallery.querySelectorAll('img[src]').forEach((image) => {
     image.src = new URL(image.getAttribute('src'), homeAssetBase).href;
   });
+  if (cards.length === 1) {
+    previous.disabled = true;
+    next.disabled = true;
+    return;
+  }
   let selected = 0;
-  const alignSelected = () => {
-    gallery.scrollTo({
-      left: cards[selected].offsetLeft,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-    });
-  };
+  let scrollFrame = 0;
   const select = (index) => {
+    cancelAnimationFrame(scrollFrame);
+    const previousSelected = selected;
+    const collapsedWidth = parseFloat(getComputedStyle(gallery, '::before').width);
+    const gap = parseFloat(getComputedStyle(gallery).columnGap);
     selected = index;
     gallery.style.setProperty('--playroom-ratio', cards[selected].style.getPropertyValue('--image-ratio'));
     cards.forEach((card, cardIndex) => {
@@ -6756,14 +6818,33 @@ function initPlayroom() {
     previous.disabled = selected === 0;
     next.disabled = selected === cards.length - 1;
     status.textContent = `Design ${selected + 1} of ${cards.length}: ${cards[selected].getAttribute('aria-label').replace(/^Show /, '')}`;
-    requestAnimationFrame(alignSelected);
+    const firstOffset = cards[0].offsetLeft;
+    const activeWidth = cards[selected].querySelector('img').getBoundingClientRect().width;
+    const start = gallery.scrollLeft;
+    const naturalMax = Math.max(0, firstOffset + (cards.length - 1) * (collapsedWidth + gap) + activeWidth - gallery.clientWidth);
+    // Keep the browser from clamping the scroll position backwards as the last card shrinks.
+    const paddingRight = Math.max(0, start - naturalMax);
+    gallery.style.paddingRight = `${paddingRight}px`;
+    const maxScroll = naturalMax + paddingRight;
+    let target = Math.min(firstOffset + index * (collapsedWidth + gap), maxScroll);
+    if (index > previousSelected) target = Math.max(start, target);
+    if (index < previousSelected) target = Math.min(start, target);
+    target = Math.max(target, firstOffset + index * (collapsedWidth + gap) + activeWidth - gallery.clientWidth);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gallery.scrollLeft = target;
+      return;
+    }
+    const startTime = performance.now();
+    const animateScroll = (now) => {
+      const progress = Math.min((now - startTime) / 350, 1);
+      gallery.scrollLeft = start + (target - start) * (1 - Math.pow(1 - progress, 3));
+      if (progress < 1) scrollFrame = requestAnimationFrame(animateScroll);
+    };
+    scrollFrame = requestAnimationFrame(animateScroll);
   };
   cards.forEach((card, index) => card.addEventListener('click', () => select(index)));
   previous.addEventListener('click', () => select(selected - 1));
   next.addEventListener('click', () => select(selected + 1));
-  gallery.addEventListener('transitionend', (event) => {
-    if (event.target === cards[selected] && event.propertyName === 'flex-basis') alignSelected();
-  });
 }
 
 function initTestimonials() {
@@ -6965,7 +7046,8 @@ function initUserReactions() {
   const desktopTrigger = document.getElementById('userReactionTrigger');
   const picker = document.getElementById('userReactionPicker');
   const burst = document.getElementById('userEmojiBurst');
-  if (!hero || !picker || !burst) return;
+  const cursorEmoji = document.getElementById('pauxCursorEmoji');
+  if (!hero || !desktopTrigger || !picker || !burst || !cursorEmoji) return;
 
   let pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
   let burstTimer = 0;
@@ -6981,14 +7063,18 @@ function initUserReactions() {
     pointer = { x: event.clientX, y: event.clientY };
   }, { passive: true });
 
-  const closePicker = () => { picker.hidden = true; };
+  const closePicker = () => {
+    picker.hidden = true;
+    desktopTrigger.setAttribute('aria-expanded', 'false');
+  };
   const openPicker = (anchor) => {
     const rect = anchor.getBoundingClientRect();
     picker.hidden = false;
+    desktopTrigger.setAttribute('aria-expanded', 'true');
     const left = Math.min(window.innerWidth - picker.offsetWidth - 10, Math.max(10, rect.left));
-    const top = rect.bottom + picker.offsetHeight + 10 < window.innerHeight
-      ? rect.bottom + 8
-      : Math.max(10, rect.top - picker.offsetHeight - 8);
+    const top = rect.bottom + picker.offsetHeight < window.innerHeight
+      ? rect.bottom
+      : Math.max(10, rect.top - picker.offsetHeight);
     picker.style.left = `${left}px`;
     picker.style.top = `${top}px`;
   };
@@ -6999,6 +7085,10 @@ function initUserReactions() {
   });
   picker.querySelectorAll('button').forEach((button) => {
     button.addEventListener('click', () => {
+      cursorEmoji.textContent = button.textContent;
+      cursorEmoji.classList.remove('is-updated');
+      void cursorEmoji.offsetWidth;
+      cursorEmoji.classList.add('is-updated');
       burst.textContent = button.textContent;
       burst.style.left = `${Math.min(window.innerWidth - 44, Math.max(8, pointer.x + 18))}px`;
       burst.style.top = `${Math.min(window.innerHeight - 48, Math.max(8, pointer.y - 20))}px`;
@@ -7013,13 +7103,22 @@ function initUserReactions() {
         document.documentElement.classList.remove('is-in-hero');
       }
     });
+    desktopTrigger.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'touch') return;
+      const next = event.relatedTarget;
+      if (next instanceof Node && (hero.contains(next) || picker.contains(next))) return;
+      closePicker();
+      document.documentElement.classList.remove('is-in-hero');
+    });
   });
   hero.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'touch') return;
     const next = event.relatedTarget;
     if (next instanceof Node && (picker.contains(next) || desktopTrigger.contains(next))) return;
     closePicker();
   });
   picker.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'touch') return;
     const next = event.relatedTarget;
     if (next instanceof Node && (hero.contains(next) || desktopTrigger.contains(next))) return;
     closePicker();
@@ -7033,6 +7132,11 @@ function initUserReactions() {
     observer.observe(hero);
   }
   document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !picker.hidden) {
+      closePicker();
+      desktopTrigger.focus();
+      return;
+    }
     if (event.key.toLowerCase() !== 'e' || event.metaKey || event.ctrlKey || event.altKey) return;
     if (!document.documentElement.classList.contains('is-in-hero') || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
     if (picker.hidden) openPicker(desktopTrigger);
