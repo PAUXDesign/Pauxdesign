@@ -220,12 +220,13 @@ body.view-switching .cs-body {
 }
 
 </style>
-<link rel="stylesheet" href="../case-studies.css?v=1">
+<link rel="stylesheet" href="../case-studies.css?v=2">
 <meta name="description" content="Transforming complex regulatory requirements into a scalable SaaS platform, with configurable access and guided workflows that help non-technical users navigate with confidence.">
 <meta property="og:title" content="Enterprise SaaS Platform — Paux Design">
 <meta property="og:description" content="Transforming complex regulatory requirements into a scalable SaaS platform, with configurable access and guided workflows that help non-technical users navigate with confidence.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../contact-card.css">
 </head>
 <body class="case-study">
 <div class="cs-page">
@@ -296,11 +297,6 @@ body.view-switching .cs-body {
   </div>
 </div>
 
-  <div class="cs-hero-cover cs-hero-cover-enterprise">
-    <img src="../../Public/Images/enterprise-cover-laptop.png" alt="Enterprise SaaS platform — main dashboard view">
-  </div>
-
-
 <!-- STICKY LEFT INDEX (full view only) -->
 
 
@@ -350,7 +346,7 @@ body.view-switching .cs-body {
     </div>
 
     <!-- ── Dashboard image ── -->
-    <div class="cs-img-ref">
+    <div class="cs-img-ref cs-img-ref-full">
       <img src="../../Public/Images/card.jpeg" alt="Enterprise SaaS platform — dashboard overview">
       <div class="cs-img-caption">Platform dashboard — compliance status across all organisations</div>
     </div>
@@ -492,22 +488,42 @@ body.view-switching .cs-body {
   </div><!-- /cs-layout -->
 </div><!-- /cs-page -->
 
-<!-- CTA — full bleed (sibling of .cs-page so width is always viewport) -->
 <div class="cta-scroll-wrap">
   <div class="cta-sticky">
     <section class="cta-section" id="cta">
-      <div class="cta-bg-orb cta-bg-orb-1"></div>
-      <div class="cta-bg-orb cta-bg-orb-2"></div>
       <div class="container">
-        <div class="cta-inner-dark reveal">
-          <div class="cta-avail-badge">
-            <div class="nav-dot"></div>Available for new projects
+        <div class="cta-inner-dark">
+          <div class="cta-copy">
+            <div class="cta-avail-badge">
+              <div class="nav-dot"></div>Available for new projects
+            </div>
+            <h2 class="cta-big-headline">Let's build something<br class="desktop-break">that <em>actually works.</em></h2>
+            <p class="cta-big-sub">Tell me about your product or what's not working <br class="desktop-break">I'll get back to you within 24 hours. No pitch, no pressure.</p>
+            <div class="cta-btn-row">
+              <a href="../../contact/index.html" target="_top" class="btn btn-dark cta-final-btn">Let's talk</a>
+              <button type="button" class="btn-tertiary cta-copy-email" id="ctaCopyEmail" aria-live="polite">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+                <span>Copy email</span>
+              </button>
+            </div>
           </div>
-          <h2 class="cta-big-headline">Have a <em>complex</em> product?</h2>
-          <p class="cta-big-sub">I specialise in turning regulatory and operational complexity into products people can actually use.</p>
-          <div class="cta-btn-row">
-            <a href="../../contact/index.html" class="btn btn-white" style="padding:14px 36px">Let's talk</a>
-          </div>
+          <aside class="cta-notes-board" aria-label="What to expect">
+            <article class="cta-note cta-note-send" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown">
+              <span class="cta-note-label">01 / SEND</span>
+              <h3>Have a project in mind?</h3>
+              <p>Tell me about your product, challenge or idea. I'd love to hear what you're working on.</p>
+            </article>
+            <article class="cta-note cta-note-reply" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown">
+              <span class="cta-note-label">02 / REPLY</span>
+              <h3>Quick response</h3>
+              <p>Expect a reply within 24 hours, Monday to Friday.</p>
+            </article>
+            <article class="cta-note cta-note-open" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown">
+              <span class="cta-note-label">03 / HIRING?</span>
+              <h3>Open to opportunities</h3>
+              <p>Interested in Product Designer roles, collaborations and meaningful digital products.</p>
+            </article>
+          </aside>
         </div>
       </div>
     </section>
@@ -526,7 +542,6 @@ body.view-switching .cs-body {
       <div class="footer-sitemap-label">Site map</div>
       <div class="footer-sitemap-grid">
         <a href="../../index.html#about">About</a>
-        <a href="/work" target="_top">Work</a>
         <a href="../../index.html#services">Services</a>
         <a href="../../index.html#faq">FAQ</a>
         <a href="../../index.html#process">Process</a>
@@ -563,41 +578,7 @@ window.addEventListener('load', () => {
   document.querySelectorAll('.reveal, .reveal-scale, .reveal-fade').forEach(el => el.classList.add('visible'));
   initReveal();
 });
-(function initCtaStack() {
-  const wraps = [...document.querySelectorAll('.cta-scroll-wrap')];
-  if (!wraps.length) return;
-  function update() {
-    wraps.forEach((wrap) => {
-      const section = wrap.querySelector('.cta-section, .cs-cta');
-      if (!section) return;
-      const rect = wrap.getBoundingClientRect();
-      const scrollable = wrap.offsetHeight - window.innerHeight;
-      let progress;
-      if (scrollable > 0) {
-        const scrolled = Math.max(0, -rect.top);
-        progress = scrolled / scrollable;
-      } else {
-        const sectionRect = section.getBoundingClientRect();
-        const vh = Math.max(window.innerHeight, 1);
-        const start = vh * 0.95;
-        const end = -sectionRect.height * 0.35;
-        progress = (start - sectionRect.top) / Math.max(1, start - end);
-      }
-      progress = Math.min(1, Math.max(0, progress));
-      const ease = 1 - Math.pow(1 - progress, 2.5);
-      const accentOp = Math.min(1, Math.max(0, 4 * ease * (1 - ease)));
-      const bgOp = Math.min(1, ease * ease * 1.08);
-      section.style.setProperty('--cta-accent-op', String(accentOp));
-      section.style.setProperty('--cta-bg-op', String(bgOp));
-      section.style.setProperty('--cta-ease', String(ease));
-      section.classList.toggle('cta-founder-tone', accentOp > 0.3 && bgOp < 0.5);
-      section.classList.toggle('cta-footer-tone', bgOp >= 0.5);
-    });
-  }
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update, { passive: true });
-  update();
-})();
+
 </script>
 
 <script>
@@ -679,6 +660,7 @@ window.addEventListener('load', () => {
 })();
 
 </script>
+<script src="../../contact-card.js"></script>
 <script src="../case-studies.js"></script>
 </body>
 </html>

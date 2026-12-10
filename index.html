@@ -71,6 +71,7 @@
 </script>
 
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Manrope:wght@300;400;500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./contact-card.css">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -309,13 +310,6 @@ nav {
   margin-top: 4px;
 }
 .nav-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulseGreen 2s infinite; }
-.nav-links { display: flex; gap: clamp(14px, 1.8vw, 26px); list-style: none; justify-content: flex-start; align-items: center; }
-.nav-links a {
-  font-family: var(--font-sans);
-  font-size: 14px; font-weight: 400;
-  color: var(--mid); transition: color 0.2s; cursor: pointer;
-}
-.nav-links a:hover { color: var(--accent); font-weight: 600; }
 .nav-cta {
   display: flex;
   justify-content: flex-end;
@@ -323,30 +317,38 @@ nav {
   gap: 12px;
   min-width: 0;
 }
-.nav-social-links {
+.nav-dropdown { position: relative; }
+.nav-dropdown summary { padding: 12px 18px; list-style: none; }
+.nav-dropdown summary::-webkit-details-marker { display: none; }
+.nav-dropdown summary svg { width: 12px; height: 12px; transition: transform 180ms ease; }
+.nav-dropdown[open] summary svg { transform: rotate(180deg); }
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 190px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(38, 30, 72, 0.13);
+}
+.nav-dropdown-menu a {
   display: flex;
   align-items: center;
-  gap: 5px;
-  margin-left: 2px;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  color: var(--dark);
+  font-size: 13px;
+  text-decoration: none;
 }
-.nav-social-link {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border: 1px solid transparent;
-  border-radius: 9px;
-  color: var(--mid);
-  transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
-}
-.nav-social-link:hover {
-  border-color: var(--border);
-  background: #fff;
-  color: var(--accent);
-}
-.nav-social-link svg {
-  width: 17px;
-  height: 17px;
+.nav-dropdown-menu a:hover,
+.nav-dropdown-menu a:focus-visible { background: var(--bg-soft); color: var(--accent); }
+.nav-dropdown-menu svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -619,82 +621,6 @@ nav {
   }
   .home-search-egg-cta:hover { transform: none; }
 }
-
-/* ─── HAMBURGER NAV ─── */
-.nav-hamburger {
-  display: none;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  height: 44px;
-  padding: 0 18px;
-  cursor: pointer;
-  border: 1px solid var(--border2);
-  border-radius: 10px;
-  background: #fff;
-  flex-shrink: 0;
-  font: inherit;
-  color: var(--dark);
-  -webkit-appearance: none;
-  appearance: none;
-}
-.nav-hamburger-bars {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  width: 18px;
-  pointer-events: none;
-}
-.nav-hamburger-bars span {
-  display: block;
-  width: 18px;
-  height: 2px;
-  background: var(--dark);
-  border-radius: 2px;
-  transition: transform 0.3s ease, opacity 0.2s ease;
-}
-.nav-hamburger-label {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--dark);
-  pointer-events: none;
-}
-.nav-hamburger.open .nav-hamburger-bars span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav-hamburger.open .nav-hamburger-bars span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.nav-hamburger.open .nav-hamburger-bars span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-.nav-mobile-overlay {
-  display: none;
-  position: fixed; inset: 0; z-index: 98;
-  background: var(--bg-soft);
-  flex-direction: column; align-items: center; justify-content: center;
-  gap: 4px;
-  padding: 80px 32px 48px;
-}
-.nav-mobile-overlay.open {
-  display: flex;
-  animation: fadeSlideIn 0.25s ease;
-}
-.nav-mobile-overlay a,
-.nav-mobile-overlay span {
-  font-family: var(--font-meta); font-size: 26px; font-weight: 300;
-  color: var(--dark); cursor: pointer; padding: 12px 24px;
-  text-align: center; text-decoration: none;
-  transition: color 0.2s; letter-spacing: -0.3px;
-  width: 100%;
-}
-.nav-mobile-overlay a:hover,
-.nav-mobile-overlay span:hover { color: var(--accent); }
-.nav-mobile-overlay .btn-dark { color: #fff !important; font-size: 14px !important; font-weight: 500 !important; letter-spacing: 0; }
-.nav-mobile-overlay .btn-dark:hover { color: #fff !important; }
-.nav-mobile-divider { width: 40px; height: 1px; background: var(--border); margin: 12px 0; }
-.nav-mobile-cta { margin-top: 8px;}
 
 /* ─── SHARED ─── */
 section { padding: 96px 52px; }
@@ -1170,7 +1096,6 @@ h2 em {
   .hero-actions .btn { width: 100%; justify-content: center; padding: 16px 24px; }
   .btn { width: 100%; justify-content: center; }
   .nav-cta .btn { width: auto; }
-  .nav-mobile-overlay .btn { width: auto; max-width: 260px; }
 }
 @media (max-width: 560px) {
   .hero-stats-bottom { display: none; }
@@ -2895,15 +2820,11 @@ footer {
   /* ── Nav ── */
   nav { top: 10px; padding: 0 12px; }
   .nav-inner { grid-template-columns: 1fr auto; gap: 12px; }
-  .nav-links { display: none; }
   .nav-brand { min-width: 0; }
   .nav-cta { min-width: 0; display: flex; align-items: center; gap: 8px; }
-  .nav-cta-btn { display: none; }
-  .nav-social-links { display: none; }
   .nav-search-trigger { min-width: 0; width: 40px; justify-content: center; padding: 0; }
   .nav-search-trigger span,
   .nav-search-trigger kbd { display: none; }
-  .nav-hamburger { display: flex; }
 
   /* ── Sections ── */
   section { padding: 84px 20px; }
@@ -2951,7 +2872,6 @@ footer {
   .cs-metrics, .cs-two, .cs-steps { grid-template-columns: 1fr; }
   .cs-meta { gap: 20px; }
 }
-
 @media (max-width: 560px) {
   /* Work cards */
   .wcard { grid-template-columns: 1fr; min-height: 0; }
@@ -3421,6 +3341,7 @@ body {
   z-index: 2;
 }
 .hero-copy > .hero-badge,
+.hero-copy > .hero-meta,
 .hero-copy > .hero-title-wrap,
 .hero-copy > .hero-sub,
 .hero-copy > .hero-actions {
@@ -3429,6 +3350,7 @@ body {
   animation: heroWrite 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .hero-copy > .hero-badge { animation-duration: 0.5s; animation-delay: 1.1s; }
+.hero-copy > .hero-meta { animation-duration: 0.5s; animation-delay: 1.3s; }
 .hero-copy > .hero-title-wrap { animation-duration: 0.85s; animation-delay: 1.55s; }
 .hero-copy > .hero-sub { animation-duration: 0.7s; animation-delay: 2.4s; }
 .hero-copy > .hero-actions { animation-duration: 0.55s; animation-delay: 3.2s; }
@@ -3515,34 +3437,11 @@ body {
   color: var(--mid);
   font: 12px/1.4 var(--font-sans);
 }
-.hero-editor-comment {
-  position: absolute;
-  top: 66px;
-  left: 18px;
-  width: max-content;
-  max-width: min(320px, calc(100vw - 32px));
-  padding: 12px 16px;
-  border: 1.5px solid rgba(112, 89, 220, 0.22);
-  border-radius: 12px;
-  background: rgba(245, 246, 255, 0.97);
-  box-shadow: 0 8px 18px rgba(38, 30, 72, 0.1);
-  color: var(--dark);
-  font: 500 13px/1.4 var(--font-sans);
-  opacity: 0;
-  transform: translateY(5px) scale(0.96);
-  animation: editorCommentAppear 0.4s ease 5.7s both;
-}
-.hero-editor-comment::before {
-  position: absolute;
-  top: -6px;
-  left: 13px;
-  width: 10px;
-  height: 10px;
-  border-top: 1.5px solid rgba(112, 89, 220, 0.22);
-  border-left: 1.5px solid rgba(112, 89, 220, 0.22);
-  background: #f5f6ff;
-  content: "";
-  transform: rotate(45deg);
+.hero-meta {
+  margin-bottom: 12px;
+  color: var(--light);
+  font: 9px/1.2 var(--font-meta);
+  letter-spacing: 0.03em;
 }
 .hero-title-wrap {
   width: 100%;
@@ -3580,9 +3479,6 @@ body {
 }
 @keyframes stickyNoteDrop {
   to { opacity: 1; transform: rotate(var(--note-rotation, 0deg)) translateY(0) scale(1); }
-}
-@keyframes editorCommentAppear {
-  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 @keyframes heroCursorCreate {
   0% { top: 0; left: 0; transform: scale(0.9); }
@@ -3639,10 +3535,7 @@ body {
   .hero-sticky-notes { display: none; }
 }
 #work .work-intro-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content;
-  align-items: center;
-  gap: 32px;
+  display: block;
   padding: 0 0 8px;
   border: 0;
   border-radius: 0;
@@ -3659,6 +3552,7 @@ body {
 }
 #work .work-intro-card h2 {
   font-size: clamp(22px, 2.2vw, 30px);
+  margin-bottom: 0;
 }
 #work .work-intro-card .sub {
   max-width: 900px;
@@ -3670,105 +3564,257 @@ body {
   margin-top: 18px;
 }
 #work .work-featured > .wcard {
+  position: relative;
   border-radius: 18px;
-  box-shadow: 0 4px 16px rgba(38, 30, 72, 0.045);
-}
-#work .work-featured > .wcard:first-child {
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  border: 0;
+  box-shadow: none;
+  background-color: var(--work-tone);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1.5px);
+  background-size: 15px 15px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
-  min-height: clamp(340px, 52vh, 480px);
+  min-height: 280px;
 }
-#work .work-featured > .wcard:not(:first-child) {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  min-height: 0;
+#work .work-featured > .wcard:first-child,
+#work .work-featured > .wcard:last-child {
+  grid-column: 1 / -1;
+  min-height: 300px;
+}
+#work .work-featured > .wcard:nth-child(1) { --work-tone: #485e94; }
+#work .work-featured > .wcard:nth-child(2) { --work-tone: #49318e; }
+#work .work-featured > .wcard:nth-child(3) { --work-tone: #3287bf; }
+#work .work-featured > .wcard:nth-child(4) { --work-tone: #438c60; }
+#work .work-featured > .wcard:hover {
+  box-shadow: 0 14px 32px rgba(38, 30, 72, 0.16);
+}
+#work .work-featured > .wcard:focus-visible {
+  outline: 3px solid var(--dark);
+  outline-offset: 4px;
 }
 #work .work-featured .wthumb {
   order: 0;
+  align-self: end;
   width: 100%;
-  height: auto;
-  aspect-ratio: auto;
+  height: 80%;
   min-height: 0;
   border: 0;
-  background-size: auto 100%;
-  background-position: center;
-  background-color: #eef0fb;
-}
-#work .work-featured .wthumb.t3 {
+  border-radius: 10px 0 0 0;
+  background-color: transparent;
   background-size: cover;
-  background-position: center top;
+  background-position: left top;
+  opacity: 1;
 }
-#work .work-featured > .wcard:first-child .wthumb {
-  border-left: 1px solid rgba(112, 89, 220, 0.09);
+#work .work-featured .wthumb.t1,
+#work .work-featured .wthumb.t4 {
+  width: calc(100% - 24px);
+  border-radius: 10px 10px 10px 0;
 }
-#work .work-featured > .wcard:not(:first-child) .wthumb {
-  order: -1;
-  aspect-ratio: 16 / 9;
-  border-bottom: 1px solid rgba(112, 89, 220, 0.09);
+#work .work-featured .wthumb.t1 { background-image: url('Public/Images/cardwork1.png'); }
+#work .work-featured .wthumb.t2,
+#work .work-featured .wthumb.t3 {
+  height: 100%;
+  border-radius: 0;
+  background-image: none;
+}
+#work .work-featured .wthumb img {
+  position: absolute;
+  width: auto;
+  height: 72%;
+  max-width: 62%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 8px 10px rgba(20, 17, 40, 0.25));
+}
+#work .work-featured .wthumb img:first-child {
+  left: 3%;
+  bottom: 10%;
+  border-radius: 12px;
+}
+#work .work-featured .wthumb img:last-child {
+  right: 0;
+  bottom: 0;
+  height: 75%;
+}
+#work .work-featured .wthumb.t2 img:first-child,
+#work .work-featured .wthumb.t3 img:first-child {
+  left: 50%;
+  transform: translateX(-85%);
+}
+#work .work-featured .wthumb.t2 img:last-child,
+#work .work-featured .wthumb.t3 img:last-child {
+  left: 50%;
+  right: auto;
+  transform: translateX(-20%);
+}
+#work .work-featured .wthumb.t4 { background-image: url('Public/Images/rover.png'); }
+#work .work-featured .wcard:hover .wthumb {
+  transform: scale(1.03);
+  transform-origin: bottom right;
 }
 #work .work-featured .wcbody {
-  padding: 20px;
-  justify-content: flex-start;
+  position: relative;
+  z-index: 1;
+  padding: clamp(20px, 3vw, 36px);
+  justify-content: center;
 }
 #work .work-featured .wc-tags {
   gap: 6px;
   margin-bottom: 14px;
 }
-#work .work-featured .wc-tag {
+#work .work-featured .wc-tag,
+#work .work-featured .wc-tag.ac,
+#work .work-featured .wc-tag.bl,
+#work .work-featured .wc-tag.gr {
   padding: 4px 9px;
   font-size: 9.5px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 #work .work-featured .wc-title {
-  font-size: clamp(20px, 2vw, 26px);
+  font-family: var(--font-sans);
+  font-size: clamp(19px, 2vw, 26px);
+  color: #fff;
   margin-bottom: 12px;
 }
 #work .work-featured .wc-desc {
-  margin-bottom: 22px;
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.9);
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.6;
 }
-#work .work-featured .wc-metrics {
-  gap: 14px;
-  margin-bottom: 20px;
-}
-#work .work-featured .wc-mn {
-  font-size: 22px;
-}
-#work .work-featured .wc-ml {
-  font-size: 12px;
-}
-@container (max-width: 760px) {
+#work .work-featured > .wcard:first-child .wc-desc,
+#work .work-featured > .wcard:last-child .wc-desc { max-width: 24em; }
+@container (max-width: 620px) {
   #work .work-featured {
     grid-template-columns: minmax(0, 1fr);
   }
   #work .work-featured > .wcard,
-  #work .work-featured > .wcard:first-child {
+  #work .work-featured > .wcard:first-child,
+  #work .work-featured > .wcard:last-child {
     grid-column: auto;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto;
     min-height: 0;
   }
-  #work .work-featured .wthumb {
-    order: -1;
-    aspect-ratio: 16 / 9;
-    border: 0;
-    border-bottom: 1px solid rgba(112, 89, 220, 0.09);
-    background-size: cover;
+  #work .work-featured .wthumb,
+  #work .work-featured .wthumb.t2,
+  #work .work-featured .wthumb.t3 {
+    height: 190px;
+    border-radius: 0;
   }
-  #work .work-featured > .wcard:first-child .wthumb {
-    border-left: 0;
- }
-  #work .work-featured .wcbody {
-    padding: 24px;
+  #work .work-featured .wthumb img:first-child {
+    left: 50%;
+    transform: translateX(-85%);
   }
+  #work .work-featured .wthumb img:last-child {
+    left: 50%;
+    right: auto;
+    transform: translateX(-20%);
+  }
+}
+#playroom .playroom-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+#playroom h2 {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 2.2vw, 30px);
+}
+.playroom-intro {
+  max-width: 600px;
+  color: var(--mid);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.playroom-controls { display: flex; flex-shrink: 0; gap: 10px; }
+.playroom-controls button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--border2);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--dark);
+  cursor: pointer;
+}
+.playroom-controls button:hover:not(:disabled) { background: var(--dark); color: #fff; }
+.playroom-controls button:disabled { opacity: 0.4; cursor: default; }
+.playroom-controls button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.playroom-card:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.playroom-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.playroom-controls svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.playroom-gallery {
+  --playroom-ratio: 1.2492;
+  --playroom-size: min(440px, 42cqw, calc(100cqw / var(--playroom-ratio)));
+  --playroom-peek: clamp(96px, 17cqw, 180px);
+  display: flex;
+  position: relative;
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  padding-bottom: 8px;
+}
+.playroom-card {
+  position: relative;
+  flex: 0 0 var(--playroom-peek);
+  height: var(--playroom-size);
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #e9e9f1;
+  cursor: pointer;
+  transition: flex-basis 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.playroom-card.is-active { flex-basis: calc(var(--playroom-size) * var(--playroom-ratio)); }
+.playroom-card img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--playroom-size) * var(--image-ratio));
+  height: 100%;
+  transform: translateX(-50%);
+  display: block;
+  object-fit: cover;
+}
+@container (max-width: 620px) {
+  .playroom-gallery {
+    --playroom-size: min(320px, 75cqw, calc(100cqw / var(--playroom-ratio)));
+    --playroom-peek: 100px;
+    gap: 10px;
+  }
+  #playroom .playroom-heading { align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playroom-card { transition: none; }
 }
 #about {
   scroll-margin-top: 124px;
 }
 .about-cards {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 16px;
   align-items: stretch;
 }
@@ -3781,27 +3827,20 @@ body {
   box-shadow: 0 4px 16px rgba(38, 30, 72, 0.045);
 }
 .about-card-profile {
-  grid-column: span 1;
+  grid-column: span 3;
 }
 .about-card-intro {
-  display: grid;
-  grid-column: span 4;
-  grid-template-columns: minmax(0, 1fr) 150px;
+  display: flex;
+  grid-column: span 7;
   align-items: center;
-  gap: 36px;
 }
 .about-intro-copy {
   min-width: 0;
   max-width: 760px;
 }
-.about-card-intro .about-card-links {
-  display: flex;
-  justify-content: flex-end;
-  margin: 0;
-}
 .about-card-how {
   display: flex;
-  grid-column: span 5;
+  grid-column: span 10;
   flex-direction: column;
   overflow: hidden;
   min-height: 300px;
@@ -3811,16 +3850,49 @@ body {
   background-size: 20px 20px;
 }
 .about-card-skills {
-  grid-column: span 2;
+  grid-column: span 4;
 }
 .about-card-experience {
-  grid-column: span 3;
+  grid-column: span 6;
+}
+.about-card-experience,
+.about-card-skills { align-self: start; }
+.about-cards:has(.about-card-experience details[open]):has(.about-card-skills details[open]) > :is(.about-card-experience, .about-card-skills) {
+  align-self: stretch;
 }
 .about-card-heading {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 14px;
+}
+.about-collapse summary {
+  margin-bottom: 0;
+  list-style: none;
+  cursor: pointer;
+}
+.about-collapse summary::-webkit-details-marker { display: none; }
+.about-collapse[open] summary { margin-bottom: 14px; }
+.about-collapse summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.about-collapse-chevron {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: var(--mid);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 180ms ease;
+}
+.about-collapse[open] .about-collapse-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .about-collapse-chevron { transition: none; }
 }
 .about-card-icon {
   display: grid;
@@ -3849,60 +3921,40 @@ body {
   font-weight: 600;
   line-height: 1.3;
 }
-.about-card-intro h3 {
+.about-card-intro .about-intro-title {
   margin: 0 0 12px;
   color: var(--dark);
   font-family: var(--font-serif);
-  font-size: clamp(20px, 1.7vw, 23px);
-  line-height: 1.22;
-  letter-spacing: -0.3px;
+  font-size: clamp(22px, 2.2cqw, 28px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
+.about-card-intro .about-intro-title em { color: var(--accent); }
 .about-card-intro p {
   color: var(--mid);
-  font-size: 11.5px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.6;
 }
-.about-card-intro p + p {
-  margin-top: 8px;
+.about-card-intro .about-intro-lead {
+  font-size: 14px;
+  line-height: 1.6;
 }
-.about-card-links {
-  min-width: 0;
-}
-.about-cv-document {
-  display: inline-flex;
-  width: auto;
-  height: auto;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
+.about-card-intro p + p { margin-top: 14px; }
+.about-intro-tags {
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  padding: 10px 16px;
-  border: 1.5px solid var(--border2);
-  border-radius: 12px;
-  background: transparent;
-  text-align: center;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 180ms ease, border-color 180ms ease;
+  margin-top: 20px;
+  list-style: none;
 }
-.about-cv-document:hover,
-.about-cv-document:focus-visible {
-  color: var(--accent);
-  border-color: rgba(112, 89, 220, 0.55);
-  background: transparent;
-}
-.about-cv-document:focus-visible {
-  outline: 2px solid rgba(112, 89, 220, 0.35);
-  outline-offset: 3px;
-}
-.about-cv-document svg {
-  width: 16px;
-  height: 19px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.2;
+.about-intro-tags li {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(112, 89, 220, 0.1);
+  color: var(--dark);
+  font-size: 12px;
+  font-weight: 600;
 }
 .about-profile-photo {
   width: 100%;
@@ -3920,6 +3972,10 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+@container (min-width: 901px) {
+  #about .about-profile-photo { aspect-ratio: 4 / 3; }
+  #about .about-profile-photo img { object-position: center top; }
 }
 .about-profile-name {
   margin: 0;
@@ -3957,16 +4013,41 @@ body {
 }
 .about-experience-list {
   display: grid;
-  gap: 8px;
+  padding-left: 7px;
 }
 .about-experience-item {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 5px 16px;
-  padding: 12px 13px;
-  border: 1px dashed var(--border);
-  border-radius: 12px;
-  background: #fcfcff;
+  padding: 0 0 24px 28px;
+}
+.about-experience-item:last-child { padding-bottom: 0; }
+.about-experience-item::before {
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border: 3px solid #b8aaf1;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+}
+.about-experience-item:first-child::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgba(112, 89, 220, 0.14);
+}
+.about-experience-item:not(:last-child)::after {
+  position: absolute;
+  top: 10px;
+  bottom: -10px;
+  left: 6px;
+  width: 2px;
+  background: rgba(112, 89, 220, 0.2);
+  content: "";
 }
 .about-experience-role {
   color: var(--dark);
@@ -4221,10 +4302,6 @@ body {
   #about .about-card-skills {
     grid-column: span 1;
   }
-  #about .about-card-intro {
-    grid-template-columns: minmax(0, 1fr) max-content;
-    gap: 24px;
-  }
   #about .about-how-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr));
@@ -4252,15 +4329,15 @@ body {
   #about .about-card-how {
     min-height: 350px;
   }
-  #about .about-card-intro {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  #about .about-card-intro .about-card-links {
-    grid-column: 1;
-    justify-self: end;
-  }
 }
 @container (max-width: 420px) {
+  #about .about-experience-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #about .about-experience-item time {
+    text-align: left;
+    white-space: normal;
+  }
   #about .about-how-steps {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: repeat(4, minmax(0, 1fr));
@@ -4378,210 +4455,6 @@ body {
   top: auto;
   height: auto;
   min-height: 0;
-}
-#page-home #cta.cta-section {
-  display: block;
-  width: var(--figma-width, calc(100% - 48px));
-  min-height: 0;
-  overflow: visible;
-  padding: 0 var(--figma-section-side-padding);
-  background: transparent;
-  background-image: none;
-}
-#page-home #cta.cta-section::before,
-#page-home #cta.cta-section::after,
-#page-home #cta .cta-bg-orb {
-  display: none;
-}
-#page-home #cta > .container {
-  width: 100%;
-  max-width: none;
-}
-#page-home #cta .cta-inner-dark {
-  box-sizing: border-box;
-  display: grid;
-  width: 100%;
-  max-width: none;
-  min-height: 408px;
-  margin: 0;
-  padding: clamp(24px, 4vw, 48px);
-  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
-  align-items: center;
-  gap: 28px;
-  border: 1px solid var(--border2);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 8px 26px rgba(38, 30, 72, 0.045);
-  text-align: left;
-  transform: none;
-  transition: none;
-}
-#page-home #cta .cta-copy {
-  min-width: 0;
-}
-#page-home #cta .cta-avail-badge {
-  margin-bottom: 20px;
-  border-color: var(--border2);
-  background: rgba(112, 89, 220, 0.07);
-  color: var(--dark);
-}
-#page-home #cta .cta-big-headline {
-  max-width: 600px;
-  margin-bottom: 16px;
-  color: var(--dark);
-  font-size: clamp(32px, 4.2vw, 56px);
-}
-#page-home #cta .cta-big-headline em {
-  color: var(--accent);
-}
-#page-home #cta .cta-big-sub {
-  max-width: 520px;
-  margin: 0 0 24px;
-  color: var(--mid);
-  text-align: left;
-}
-#page-home #cta .cta-btn-row {
-  align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
-  flex-direction: row;
-  flex-wrap: wrap;
-  margin-bottom: 0;
-}
-#page-home #cta .cta-copy-email {
-  min-height: 44px;
-  gap: 8px;
-  padding: 10px 16px;
-  border-style: dashed;
-  border-radius: 11px;
-}
-#page-home #cta .cta-copy-email.is-copied {
-  border-color: rgba(35, 122, 67, 0.4);
-  background: rgba(88, 219, 105, 0.14);
-  color: #237a43;
-}
-#page-home #cta .cta-copy-email.is-copy-error {
-  border-color: rgba(160, 48, 48, 0.35);
-  background: rgba(160, 48, 48, 0.08);
-  color: #9b3030;
-}
-#page-home #cta .cta-copy-email svg {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 auto;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-#page-home #cta .cta-notes-board {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-  min-height: 340px;
-}
-#page-home #cta .cta-note {
-  --drag-x: 0px;
-  --drag-y: 0px;
-  position: absolute;
-  width: min(290px, 78%);
-  min-height: 140px;
-  padding: 17px 18px;
-  border: 1px solid rgba(112, 89, 220, 0.22);
-  border-radius: 14px;
-  background: #f3f2ff;
-  box-shadow: 0 10px 24px rgba(38, 30, 72, 0.1);
-  color: var(--dark);
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  transform: translate3d(var(--drag-x), var(--drag-y), 0) rotate(var(--note-rotation));
-  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
-}
-#page-home #cta .cta-note:hover {
-  border-color: rgba(112, 89, 220, 0.48);
-  box-shadow: 0 14px 28px rgba(38, 30, 72, 0.15);
-}
-#page-home #cta .cta-note:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-#page-home #cta .cta-note.is-dragging {
-  z-index: 5;
-  cursor: grabbing;
-  transition: none;
-}
-#page-home #cta .cta-note-send {
-  top: 2px;
-  left: max(0px, calc(100% - 302px));
-  z-index: 1;
-  --note-rotation: 1deg;
-}
-#page-home #cta .cta-note-reply {
-  top: 104px;
-  left: 0;
-  z-index: 2;
-  --note-rotation: -2.5deg;
-}
-#page-home #cta .cta-note-open {
-  top: 202px;
-  left: calc(100% - 270px);
-  z-index: 3;
-  width: min(270px, 72%);
-  --note-rotation: 9deg;
-}
-#page-home #cta .cta-note-label {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--accent);
-  font: 700 9px/1.2 var(--font-meta);
-  letter-spacing: 0.12em;
-}
-#page-home #cta .cta-note h3 {
-  margin: 0 0 5px;
-  color: var(--dark);
-  font: 700 19px/1.18 var(--font-sans);
-  letter-spacing: -0.035em;
-}
-#page-home #cta .cta-note p {
-  margin: 0;
-  color: var(--mid);
-  font: 12px/1.4 var(--font-sans);
-}
-@container (max-width: 760px) {
-  #page-home #cta .cta-inner-dark {
-    min-height: 0;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-  }
-  #page-home #cta .cta-notes-board {
-    min-height: 360px;
-  }
-  #page-home #cta .cta-btn-row {
-    flex-direction: row;
-    align-items: center;
-  }
-  #page-home #cta .cta-btn-row .btn {
-    width: auto;
-  }
-}
-@container (max-width: 420px) {
-  #page-home #cta .cta-notes-board {
-    min-height: 384px;
-  }
-  #page-home #cta .cta-note-send {
-    left: 10%;
-    width: min(238px, 88%);
-  }
-  #page-home #cta .cta-note-reply {
-    left: 4px;
-    width: min(238px, 88%);
-  }
-  #page-home #cta .cta-note-open {
-    left: 8%;
-    width: min(220px, 82%);
-  }
 }
 .experience-list {
   display: grid;
@@ -4737,14 +4610,44 @@ html.is-in-hero .user-reaction-trigger { display: grid; }
   border-radius: 0;
   background: var(--bg-soft);
   box-shadow: none;
-  transform: translateX(100%);
-  transition: transform 280ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  visibility: hidden;
+  pointer-events: none;
+  clip-path: inset(var(--work-panel-origin, 0 0 0 100%) round 18px);
+  transition: clip-path 500ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 500ms;
 }
 body.work-panel-open {
   overflow: hidden;
 }
 .work-panel.is-open {
-  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  clip-path: inset(0 round 0);
+  transition-delay: 0s;
+}
+.work-transition-source,
+.work-panel.is-open.work-transition-target .work-panel-hero {
+  view-transition-name: work-case;
+}
+.work-panel.is-open.work-transition-target {
+  transition: none;
+}
+::view-transition-group(work-case) {
+  animation-duration: 720ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(work-case) {
+  animation: work-card-out 720ms both;
+}
+::view-transition-new(work-case) {
+  animation: work-panel-in 720ms both;
+}
+@keyframes work-card-out {
+  0%, 45% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes work-panel-in {
+  0%, 35% { opacity: 0; }
+  100% { opacity: 1; }
 }
 .work-panel-head {
   display: flex;
@@ -4781,12 +4684,170 @@ body.work-panel-open {
   width: 16px;
   height: 16px;
 }
+.work-panel-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.work-panel-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: min(680px, calc(100dvh - 73px));
+  overflow: hidden;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1.5px);
+  background-size: 15px 15px;
+}
+.work-panel-hero .wcbody {
+  padding: clamp(32px, 6vw, 96px);
+  justify-content: center;
+}
+.work-panel-hero .wc-tags {
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.work-panel-hero .wc-tag,
+.work-panel-hero .wc-tag.ac,
+.work-panel-hero .wc-tag.bl,
+.work-panel-hero .wc-tag.gr {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.work-panel-hero .wc-title {
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: clamp(32px, 4.5vw, 64px);
+  line-height: 1.08;
+  margin-bottom: 20px;
+}
+.work-panel-hero .wc-desc {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.6;
+  margin: 0;
+}
+.work-panel-hero .wthumb {
+  order: 0;
+  align-self: end;
+  width: 100%;
+  height: 80%;
+  min-height: 0;
+  border: 0;
+  border-radius: 12px 0 0 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: left bottom;
+  opacity: 1;
+}
+.work-panel-hero .wthumb.t2,
+.work-panel-hero .wthumb.t3 {
+  height: 100%;
+  border-radius: 0;
+}
+.work-panel-hero .wthumb img {
+  position: absolute;
+  width: auto;
+  height: 72%;
+  max-width: 62%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 8px 10px rgba(20, 17, 40, 0.25));
+}
+.work-panel-hero .wthumb img:first-child {
+  left: 50%;
+  bottom: 10%;
+  border-radius: 12px;
+  transform: translateX(-85%);
+}
+.work-panel-hero .wthumb img:last-child {
+  left: 50%;
+  right: auto;
+  bottom: 0;
+  height: 75%;
+  transform: translateX(-20%);
+}
+.work-panel-info {
+  grid-column: 1 / -1;
+  padding: 0 clamp(32px, 6vw, 96px) 32px;
+  color: #fff;
+}
+.work-panel-info .cs-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+.work-panel-info .cs-meta-label {
+  margin-bottom: 5px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.work-panel-info .cs-meta-value {
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.work-panel-info .cs-view-toggle { margin-top: 18px; }
+.work-panel-info .cs-toggle-wrap {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.work-panel-info .cs-toggle-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 150px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  text-align: left;
+}
+.work-panel-info .cs-toggle-btn.active { background: rgba(255, 255, 255, 0.2); }
+.work-panel-info .cs-toggle-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.work-panel-info .cs-toggle-btn-label {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.work-panel-info .cs-toggle-btn-name { margin-top: 3px; font-size: 12px; }
+.work-panel-info .cs-toggle-divider { display: none; }
 .work-panel-frame {
+  display: block;
   width: 100%;
   height: 100%;
-  flex: 1;
   border: 0;
   background: var(--bg);
+}
+@media (max-width: 700px) {
+  .work-panel-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(240px, 1fr) auto;
+    min-height: calc(100dvh - 73px);
+  }
+  .work-panel-hero .wcbody { padding: 32px 24px 12px; }
+  .work-panel-hero .wc-tags { margin-bottom: 18px; }
+  .work-panel-hero .wthumb,
+  .work-panel-hero .wthumb.t2,
+  .work-panel-hero .wthumb.t3 { height: 100%; }
+  .work-panel-info { padding: 24px; }
+  .work-panel-info .cs-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-panel-info .cs-toggle-wrap { display: flex; }
+  .work-panel-info .cs-toggle-btn { min-width: 0; flex: 1; }
 }
 @media (hover: hover) and (pointer: fine) {
   html.has-paux-cursor.is-in-home #page-home,
@@ -4881,9 +4942,6 @@ body.work-panel-open {
     animation-name: heroCursorCreateMobile;
     animation-duration: 5.6s;
   }
-  .hero-editor-comment {
-    animation-delay: 5.7s;
-  }
   .experience-item {
     grid-template-columns: minmax(0, 1fr) auto;
   }
@@ -4924,9 +4982,6 @@ body.work-panel-open {
   }
   .hero-editor-cursor {
     display: grid;
-  }
-  .hero-editor-comment {
-    max-width: calc(100vw - 100px);
   }
   .experience-item {
     grid-template-columns: 1fr;
@@ -4976,6 +5031,7 @@ body.work-panel-open {
 @media (prefers-reduced-motion: reduce) {
   .hero-copy::before,
   .hero-copy > .hero-badge,
+  .hero-copy > .hero-meta,
   .hero-copy > .hero-title-wrap,
   .hero-copy > .hero-sub,
   .hero-copy > .hero-actions,
@@ -4992,11 +5048,6 @@ body.work-panel-open {
     opacity: 1;
     animation: none;
     transform: rotate(var(--note-rotation, 0deg));
-  }
-  .hero-editor-comment {
-    opacity: 1;
-    animation: none;
-    transform: none;
   }
   .paux-cursor,
   .work-panel,
@@ -5017,32 +5068,25 @@ body.work-panel-open {
 
 <nav>
   <div class="nav-inner" id="site-nav">
-    <div class="nav-brand" onclick="showPage('home')">
-      <img class="nav-profile-avatar" src="/Public/Images/logo.png" alt="PAUX Design">
-      <ul class="nav-links" aria-label="Primary">
-        <li><a href="#about" onclick="showPage('home'); goTo('about'); return false;">About</a></li>
-        <li><a href="#services" onclick="showPage('home'); goTo('services'); return false;">Services</a></li>
-        <li><a href="/work">Work</a></li>
-        <li><a href="/contact/">Contact</a></li>
-      </ul>
-    </div>
+    <a class="nav-brand" href="#overview" onclick="showPage('home'); return false;">
+      <img class="nav-profile-avatar" src="Public/Images/logo.png" alt="PAUX Design home">
+    </a>
     <div class="nav-cta">
-      <div class="nav-social-links" aria-label="Social profiles">
-        <a class="nav-social-link" href="https://www.linkedin.com/in/paula-alonso-design/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        </a>
-        <a class="nav-social-link" href="https://www.instagram.com/pauxdesign/" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram profile">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-        </a>
-      </div>
       <button type="button" class="nav-search-trigger" id="homeSearchTrigger" aria-label="Search the portfolio">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
         <span>Search…</span><kbd>⌘ K</kbd>
       </button>
-      <a href="/contact/" class="btn btn-dark nav-cta-btn" style="padding:12px 18px;">Let's talk</a>
-      <button type="button" class="nav-hamburger" id="navHamburger" onclick="toggleMobileNav()" aria-label="Open menu" aria-expanded="false" aria-controls="navMobileOverlay">
-        <span class="nav-hamburger-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
+      <details class="nav-dropdown">
+        <summary class="btn btn-dark">Let's talk
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+        </summary>
+        <div class="nav-dropdown-menu">
+          <a href="/contact/" data-local-file="contact/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</a>
+          <a href="https://www.linkedin.com/in/paula-alonso-design/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+          <a href="https://www.instagram.com/pauxdesign/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>Instagram</a>
+          <a href="/portfolio/paula_alonso_cv.html" data-local-file="portfolio/paula_alonso_cv.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>Resume</a>
+        </div>
+      </details>
     </div>
   </div>
 </nav>
@@ -5070,15 +5114,6 @@ body.work-panel-open {
     </div>
     <div class="home-search-results" id="homeSearchResults" role="listbox" aria-label="Search results"></div>
   </div>
-</div>
-
-<div class="nav-mobile-overlay" id="navMobileOverlay">
-  <a href="#about" onclick="closeMobileNav(); showPage('home'); goTo('about'); return false;">About</a>
-  <a href="#services" onclick="closeMobileNav(); showPage('home'); goTo('services'); return false;">Services</a>
-  <a href="/work" onclick="closeMobileNav()">Work</a>
-  <a href="/contact/" onclick="closeMobileNav()">Contact</a>
-  <div class="nav-mobile-divider"></div>
-  <a href="/contact/" onclick="closeMobileNav()" class="btn btn-dark nav-mobile-cta" style="max-width:260px;justify-content:center">Let's talk</a>
 </div>
 
 <!-- ══════════════ HOME ══════════════ -->
@@ -5157,13 +5192,13 @@ body.work-panel-open {
   <div class="container">
     <div class="hero-copy">
     <div class="hero-badge reveal"><div class="nav-dot"></div>Available for new projects</div>
+    <p class="hero-meta">Product Designer - London - Remote</p>
 
     <div class="hero-editor-cursor" aria-hidden="true">
       <svg viewBox="0 0 32 38" fill="none">
         <path d="M2.5 2.2 29.7 18.1l-11.2 2.1-5.8 10.1L2.5 2.2Z" fill="currentColor" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
       </svg>
       <span>Paula</span>
-      <div class="hero-editor-comment">Good products start with good questions</div>
     </div>
 
     <div class="hero-sticky-notes">
@@ -5375,9 +5410,8 @@ body.work-panel-open {
   <div class="container">
     <div class="work-intro-card">
       <div class="work-intro-copy">
-        <h2 class="reveal reveal-d1">A closer look at my work</h2>
+        <h2 class="reveal reveal-d1">Selected work</h2>
       </div>
-      <a href="/work" class="btn-tertiary work-intro-link">View more</a>
     </div>
     <div class="work-featured">
       <div class="wcard reveal-scale" data-work-url="/work/enterprise-saas/index.html" data-work-title="Enterprise SaaS Compliance" role="button" tabindex="0" aria-label="Open case study: Enterprise SaaS Compliance">
@@ -5385,27 +5419,38 @@ body.work-panel-open {
             <div class="wc-tags"><span class="wc-tag ac">B2B SaaS</span><span class="wc-tag ac">UX Architecture</span><span class="wc-tag ac">Lead Designer</span><span class="wc-tag">2025–2026</span></div>
             <div class="wc-title">Enterprise SaaS Compliance</div>
             <p class="wc-desc">Simplifying complex regulatory requirements into a scalable SaaS platform. - Data Hatch </p>
-            <span class="wc-link">View case study <svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
           </div>
           <div class="wthumb t1" role="img" aria-label="Enterprise SaaS dashboard preview"></div>
       </div>
       <div class="wcard reveal-scale reveal-d1" data-work-url="/work/mila-ai/index.html" data-work-title="Mila AI — Adaptive Language Learning" role="button" tabindex="0" aria-label="Open case study: Mila AI — Adaptive Language Learning">
           <div class="wcbody">
             <div class="wc-tags"><span class="wc-tag bl">AI · Mobile</span><span class="wc-tag bl">iOS</span><span class="wc-tag">2024-2025</span></div>
-            <div class="wc-title">Mila AI — Adaptive Language Learning</div>
+            <div class="wc-title">Mila AI</div>
             <p class="wc-desc">A personalized learning experience powered by AI. - Data Hatch </p>
-            <span class="wc-link">View case study <svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
           </div>
-          <div class="wthumb t2" role="img" aria-label="Mila AI app preview"></div>
+          <div class="wthumb t2" role="img" aria-label="Mila AI app preview">
+            <img src="Public/Images/Gemini_Generated_Image_l6hd7el6hd7el6hd%201.png" alt="">
+            <img src="Public/Images/Gemini_Generated_Image_v664jgv664jgv664%201.png" alt="">
+          </div>
       </div>
       <div class="wcard reveal-scale" data-work-url="/work/joblink/index.html" data-work-title="JobLink — Multi-Profile Job Search" role="button" tabindex="0" aria-label="Open case study: JobLink — Multi-Profile Job Search">
           <div class="wcbody">
             <div class="wc-tags"><span class="wc-tag gr">UX Research</span><span class="wc-tag gr">Mobile</span><span class="wc-tag">2023</span></div>
-            <div class="wc-title">JobLink — Multi-Profile Job Search</div>
+            <div class="wc-title">JobLink</div>
             <p class="wc-desc">A smarter way to find the right opportunities.</p>
-            <span class="wc-link">View case study <svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
           </div>
-          <div class="wthumb t3" role="img" aria-label="JobLink app preview"></div>
+          <div class="wthumb t3" role="img" aria-label="JobLink app preview">
+            <img src="Public/Images/Profile1.png" alt="">
+            <img src="Public/Images/Home.png" alt="">
+          </div>
+      </div>
+      <div class="wcard reveal-scale" data-work-url="/work/rover/index.html" data-work-title="Rover.com — Pet Care Marketplace Redesign" role="button" tabindex="0" aria-label="Open case study: Rover.com — Pet Care Marketplace Redesign">
+          <div class="wcbody">
+            <div class="wc-tags"><span class="wc-tag bl">UX Research</span><span class="wc-tag bl">Web</span><span class="wc-tag">2023</span></div>
+            <div class="wc-title">Rover — Case study</div>
+            <p class="wc-desc">A research-led redesign of the pet care experience, from search to booking.</p>
+          </div>
+          <div class="wthumb t4" role="img" aria-label="Rover dashboard preview"></div>
       </div>
     </div>
   </div>
@@ -5592,19 +5637,21 @@ body.work-panel-open {
         <div class="about-intro-copy">
           <div class="about-card-heading">
             <span class="about-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
             </span>
             <h2>About me</h2>
           </div>
-          <h3>Designing products with intention</h3>
-          <p>I'm a Product Designer with 5+ years of experience across graphic design, UX/UI and people operations. I approach product design by understanding both the users and the organisation — how people work, where friction exists, what the constraints are, and what can realistically be built.</p>
-          <p>I work across <strong>B2B SaaS, enterprise platforms, AI-powered products and mobile applications</strong>, turning complex problems into clear, intuitive experiences. My approach combines visual craft, systems thinking and a practical understanding of how organisations operate.</p>
-        </div>
-        <div class="about-card-links">
-          <a href="/portfolio/paula_alonso_cv.html" class="btn-tertiary about-cv-document" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M5 1.5h9l5.5 5.7v18.3H5a2 2 0 0 1-2-2v-20a2 2 0 0 1 2-2Z"/><path d="M14 1.5v6h5.5"/></svg>
-            <span>Get my resume</span>
-          </a>
+          <h2 class="about-intro-title">Designing products <em>with intention</em></h2>
+          <p class="about-intro-lead">I'm a Product Designer with 5+ years designing. I'm originally from Argentina and moved to London in 2020. I have a background in Graphic Design and Human Resources, and that mix shapes how I work: I design for the people who use a product and for the teams who build and run it.</p>
+          <p>Moving to a new country taught me to listen first and assume less, and I bring that to every project. I work across web platforms, AI-powered tools and mobile apps, turning complex needs into experiences that feel clear and simple.</p>
+          <p>Design is my job and my hobby. The rest of my time goes to music, my dog and my family.</p>
+          <p>I'm also a full-time mum, so I've learned to run a roadmap with zero budget and very unpredictable stakeholders.</p>
+          <ul class="about-intro-tags" aria-label="Areas of expertise">
+            <li>5+ years designing</li>
+            <li>B2B SaaS</li>
+            <li>AI products</li>
+            <li>Mobile &amp; web</li>
+          </ul>
         </div>
       </article>
 
@@ -5661,84 +5708,118 @@ body.work-panel-open {
                 <h3 class="about-how-step-title">04 — Think holistically</h3>
                 <span class="about-how-step-icon" aria-hidden="true">🌀</span>
               </div>
-              <p>My background in graphic design and people operations brings together visual thinking, human behaviour and organisational understanding.</p>
+              <p>My background in graphic design and HR brings together visual thinking, human behaviour and organisational understanding.</p>
             </li>
           </ol>
         </div>
       </article>
 
       <article class="about-card about-card-experience reveal reveal-d3" id="experience">
-        <div class="about-card-heading">
-          <span class="about-card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
-          </span>
-          <h2>Experience</h2>
-        </div>
-        <div class="about-experience-list">
-          <article class="about-experience-item">
-            <div>
-              <div class="about-experience-role">Founder &amp; Freelance Designer</div>
-              <div class="about-experience-company">Paux Design</div>
-            </div>
-            <time>2021 – Present</time>
-            <p>End-to-end digital products across mobile and web — discovery, research, prototyping and delivery, with independent client management.</p>
-          </article>
-          <article class="about-experience-item">
-            <div>
-              <div class="about-experience-role">Product Designer</div>
-              <div class="about-experience-company">Data Hatch</div>
-            </div>
-            <time>Mar 2025 – Sep 2026</time>
-            <p>End-to-end product design for a compliance-driven enterprise SaaS spanning GDPR, HR, occupational health, operations and training.</p>
-          </article>
-          <article class="about-experience-item">
-            <div>
-              <div class="about-experience-role">Product Designer</div>
-              <div class="about-experience-company">Mila AI</div>
-            </div>
-            <time>Nov 2024 – Mar 2025</time>
-            <p>Led UX/UI for an AI-powered language learning iOS app — core flows, prototypes and visual standards through to handoff.</p>
-          </article>
-        </div>
+        <details class="about-collapse">
+          <summary class="about-card-heading">
+            <span class="about-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+            </span>
+            <h2>Experience</h2>
+            <svg class="about-collapse-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="about-experience-list">
+            <article class="about-experience-item">
+              <div>
+                <div class="about-experience-role">Founder &amp; Freelance Designer</div>
+                <div class="about-experience-company">Paux Design</div>
+              </div>
+              <time>2021 – Present</time>
+              <p>End-to-end digital products across mobile and web — discovery, research, prototyping and delivery, with independent client management.</p>
+            </article>
+            <article class="about-experience-item">
+              <div>
+                <div class="about-experience-role">Product Designer</div>
+                <div class="about-experience-company">Data Hatch</div>
+              </div>
+              <time>Mar 2025 – Sep 2026</time>
+              <p>End-to-end product design for a compliance-driven enterprise SaaS spanning GDPR, HR, occupational health, operations and training.</p>
+            </article>
+            <article class="about-experience-item">
+              <div>
+                <div class="about-experience-role">Product Designer</div>
+                <div class="about-experience-company">Mila AI</div>
+              </div>
+              <time>Nov 2024 – Mar 2025</time>
+              <p>Led UX/UI for an AI-powered language learning iOS app — core flows, prototypes and visual standards through to handoff.</p>
+            </article>
+          </div>
+        </details>
       </article>
 
       <article class="about-card about-card-skills reveal reveal-d4">
-        <div class="about-card-heading">
-          <span class="about-card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="19" r="2"/></svg>
-          </span>
-          <h2>Skills &amp; tools</h2>
-        </div>
-        <p class="about-skill-label">Core skills</p>
-        <div class="about-tools">
-          <span class="about-tool">Product strategy</span>
-          <span class="about-tool">UX research</span>
-          <span class="about-tool">Prototyping</span>
-          <span class="about-tool">Design systems</span>
-          <span class="about-tool">Workflow design</span>
-        </div>
-        <p class="about-skill-label">Tools</p>
-        <div class="about-tools">
-          <span class="about-tool">Figma</span>
-          <span class="about-tool">FigJam</span>
-          <span class="about-tool">Framer</span>
-          <span class="about-tool">Adobe CC</span>
-          <span class="about-tool">Maze</span>
-          <span class="about-tool">Notion</span>
-          <span class="about-tool">Jira</span>
-          <span class="about-tool">Claude AI</span>
-          <span class="about-tool">Cursor</span>
-          <span class="about-tool">HTML / CSS</span>
-        </div>
-        <p class="about-skill-label">Languages</p>
-        <div class="about-language-list">
-          <div class="about-language"><strong>Spanish</strong><span>Native</span></div>
-          <div class="about-language"><strong>English</strong><span>Professional</span></div>
-        </div>
-        <p class="about-profile-role">Comfortable working in either language with PMs, design leads and stakeholders.</p>
+        <details class="about-collapse">
+          <summary class="about-card-heading">
+            <span class="about-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="19" r="2"/></svg>
+            </span>
+            <h2>Skills &amp; tools</h2>
+            <svg class="about-collapse-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p class="about-skill-label">Core skills</p>
+          <div class="about-tools">
+            <span class="about-tool">Product strategy</span>
+            <span class="about-tool">UX research</span>
+            <span class="about-tool">Prototyping</span>
+            <span class="about-tool">Design systems</span>
+            <span class="about-tool">Workflow design</span>
+          </div>
+          <p class="about-skill-label">Tools</p>
+          <div class="about-tools">
+            <span class="about-tool">Figma</span>
+            <span class="about-tool">FigJam</span>
+            <span class="about-tool">Framer</span>
+            <span class="about-tool">Adobe CC</span>
+            <span class="about-tool">Maze</span>
+            <span class="about-tool">Notion</span>
+            <span class="about-tool">Jira</span>
+            <span class="about-tool">Claude AI</span>
+            <span class="about-tool">Cursor</span>
+            <span class="about-tool">HTML / CSS</span>
+          </div>
+          <p class="about-skill-label">Languages</p>
+          <div class="about-language-list">
+            <div class="about-language"><strong>Spanish</strong><span>Native</span></div>
+            <div class="about-language"><strong>English</strong><span>Professional</span></div>
+          </div>
+          <p class="about-profile-role">Comfortable working in either language with PMs, design leads and stakeholders.</p>
+        </details>
       </article>
 
     </div>
+  </div>
+</section>
+
+<section class="playroom" id="playroom" aria-labelledby="playroom-heading">
+  <div class="container">
+    <div class="playroom-heading">
+      <div>
+        <h2 id="playroom-heading">Playroom</h2>
+        <p class="playroom-intro">A small gallery of interface explorations and product screens.</p>
+      </div>
+      <div class="playroom-controls" aria-label="Gallery controls">
+        <button type="button" class="playroom-prev" aria-label="Previous design" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+        <button type="button" class="playroom-next" aria-label="Next design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="playroom-gallery" role="group" aria-label="Interface design gallery">
+      <button type="button" class="playroom-card is-active" style="--image-ratio: 1.2492" aria-label="Show WayFolk travel app" aria-pressed="true"><img src="Public/Images/playroom/optimized/1.png" alt="" loading="lazy"></button>
+      <button type="button" class="playroom-card" style="--image-ratio: 1.1505" aria-label="Show food journal app" aria-pressed="false"><img src="Public/Images/playroom/optimized/2.png" alt="" loading="lazy"></button>
+      <button type="button" class="playroom-card" style="--image-ratio: 1.1756" aria-label="Show recipes mobile app" aria-pressed="false"><img src="Public/Images/playroom/3.png" alt="" loading="lazy"></button>
+      <button type="button" class="playroom-card" style="--image-ratio: 1.3245" aria-label="Show language learning app screens" aria-pressed="false"><img src="Public/Images/playroom/4.png" alt="" loading="lazy"></button>
+      <button type="button" class="playroom-card" style="--image-ratio: 1.3116" aria-label="Show Virtual HST branding" aria-pressed="false"><img src="Public/Images/playroom/optimized/5.png" alt="" loading="lazy"></button>
+      <button type="button" class="playroom-card" style="--image-ratio: 0.7133" aria-label="Show bakery packaging design" aria-pressed="false"><img src="Public/Images/playroom/optimized/6.png" alt="" loading="lazy"></button>
+      <button type="button" class="playroom-card" style="--image-ratio: 1.8016" aria-label="Show Tiny Bite food tracker" aria-pressed="false"><img src="Public/Images/playroom/optimized/7.png" alt="" loading="lazy"></button>
+      <button type="button" class="playroom-card" style="--image-ratio: 1.2555" aria-label="Show Ciudadania Italiana CHE mobile website" aria-pressed="false"><img src="Public/Images/playroom/optimized/8.png" alt="" loading="lazy"></button>
+      <button type="button" class="playroom-card" style="--image-ratio: 1.4706" aria-label="Show Ciudadania Italiana CHE website" aria-pressed="false"><img src="Public/Images/playroom/9.png" alt="" loading="lazy"></button>
+      <button type="button" class="playroom-card" style="--image-ratio: 1" aria-label="Show language learning lessons" aria-pressed="false"><img src="Public/Images/playroom/optimized/10.png" alt="" loading="lazy"></button>
+    </div>
+    <span class="playroom-status" aria-live="polite">Design 1 of 10: WayFolk travel app</span>
   </div>
 </section>
 
@@ -5801,7 +5882,6 @@ body.work-panel-open {
       <div class="footer-sitemap-label">Site map</div>
       <div class="footer-sitemap-grid">
         <span onclick="goTo('about')">About</span>
-        <a href="/work">Work</a>
         <span onclick="goTo('services')">Services</span>
         <a href="/contact/">Contact</a>
         <a href="/work/enterprise-saas">Enterprise SaaS</a>
@@ -5843,7 +5923,10 @@ body.work-panel-open {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
     </button>
   </div>
-  <iframe class="work-panel-frame" id="workPanelFrame" title="Case study details" src="about:blank"></iframe>
+  <div class="work-panel-content" id="workPanelContent">
+    <div class="work-panel-hero" id="workPanelHero"></div>
+    <iframe class="work-panel-frame" id="workPanelFrame" title="Case study details" src="about:blank"></iframe>
+  </div>
 </aside>
 
 <div class="paux-cursor" id="pauxCursor" aria-hidden="true">
@@ -5862,6 +5945,7 @@ body.work-panel-open {
 </div>
 <div class="user-emoji-burst" id="userEmojiBurst" aria-hidden="true"></div>
 
+<script src="./contact-card.js"></script>
 <script>
 // Page routing
 function showPage(id) {
@@ -6061,144 +6145,30 @@ function initAboutHowWork() {
   requestAnimationFrame(drawConnectors);
 }
 
-function initDraggableCards(boardSelector, cardSelector) {
-  const board = document.querySelector(boardSelector);
-  if (!board || board.dataset.dragReady === 'true') return;
-  board.dataset.dragReady = 'true';
-  const notes = [...board.querySelectorAll(cardSelector)];
-  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-  const getLimits = (baseRect, boardRect) => ({
-    minX: Math.max(-32, boardRect.left + 4 - baseRect.left),
-    maxX: Math.min(32, boardRect.right - 4 - baseRect.right),
-    minY: Math.max(-32, boardRect.top + 4 - baseRect.top),
-    maxY: Math.min(32, boardRect.bottom - 4 - baseRect.bottom)
-  });
-  let dragState = null;
-
-  notes.forEach((note) => {
-    note.addEventListener('pointerdown', (event) => {
-      if (event.button !== 0 || !event.isPrimary) return;
-      const bounds = note.getBoundingClientRect();
-      const offsetX = parseFloat(note.style.getPropertyValue('--drag-x')) || 0;
-      const offsetY = parseFloat(note.style.getPropertyValue('--drag-y')) || 0;
-      dragState = {
-        note,
-        pointerId: event.pointerId,
-        pointerX: event.clientX,
-        pointerY: event.clientY,
-        offsetX,
-        offsetY,
-        baseRect: new DOMRect(
-          bounds.left - offsetX,
-          bounds.top - offsetY,
-          bounds.width,
-          bounds.height
-        )
-      };
-      event.preventDefault();
-      note.classList.add('is-dragging');
-      note.setPointerCapture(event.pointerId);
+const navDropdown = document.querySelector('.nav-dropdown');
+if (navDropdown) {
+  if (window.location.protocol === 'file:') {
+    navDropdown.querySelectorAll('a[data-local-file]').forEach((link) => {
+      link.href = new URL(link.dataset.localFile, document.baseURI).href;
     });
-
-    note.addEventListener('pointermove', (event) => {
-      if (!dragState || dragState.note !== note || dragState.pointerId !== event.pointerId) return;
-      const limits = getLimits(dragState.baseRect, board.getBoundingClientRect());
-      const x = clamp(dragState.offsetX + event.clientX - dragState.pointerX, limits.minX, limits.maxX);
-      const y = clamp(dragState.offsetY + event.clientY - dragState.pointerY, limits.minY, limits.maxY);
-      note.style.setProperty('--drag-x', `${x}px`);
-      note.style.setProperty('--drag-y', `${y}px`);
-    });
-
-    const finishDrag = (event) => {
-      if (!dragState || dragState.note !== note || dragState.pointerId !== event.pointerId) return;
-      dragState = null;
-      note.classList.remove('is-dragging');
-      if (note.hasPointerCapture(event.pointerId)) note.releasePointerCapture(event.pointerId);
-    };
-    note.addEventListener('pointerup', finishDrag);
-    note.addEventListener('pointercancel', finishDrag);
-    note.addEventListener('keydown', (event) => {
-      const movements = {
-        ArrowLeft: [-8, 0],
-        ArrowRight: [8, 0],
-        ArrowUp: [0, -8],
-        ArrowDown: [0, 8]
-      };
-      const movement = movements[event.key];
-      if (!movement) return;
-      event.preventDefault();
-      const bounds = note.getBoundingClientRect();
-      const offsetX = parseFloat(note.style.getPropertyValue('--drag-x')) || 0;
-      const offsetY = parseFloat(note.style.getPropertyValue('--drag-y')) || 0;
-      const baseRect = new DOMRect(bounds.left - offsetX, bounds.top - offsetY, bounds.width, bounds.height);
-      const limits = getLimits(baseRect, board.getBoundingClientRect());
-      note.style.setProperty('--drag-x', `${clamp(offsetX + movement[0], limits.minX, limits.maxX)}px`);
-      note.style.setProperty('--drag-y', `${clamp(offsetY + movement[1], limits.minY, limits.maxY)}px`);
-    });
-  });
-}
-
-function initCTAInteractions() {
-  initDraggableCards('#page-home #cta .cta-notes-board', '.cta-note');
-  const copyButton = document.getElementById('ctaCopyEmail');
-  const copyLabel = copyButton?.querySelector('span');
-  let copyResetTimer = 0;
-  copyButton?.addEventListener('click', async () => {
-    const email = 'contact@pauxdesign.uk';
-    window.clearTimeout(copyResetTimer);
-    copyButton.classList.remove('is-copied', 'is-copy-error');
-    copyButton.removeAttribute('title');
-    copyButton.removeAttribute('aria-label');
-    if (copyLabel) copyLabel.textContent = 'Copy email';
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(email);
-      } else {
-        const input = document.createElement('textarea');
-        input.value = email;
-        input.setAttribute('readonly', '');
-        input.style.position = 'fixed';
-        input.style.opacity = '0';
-        document.body.append(input);
-        try {
-          input.select();
-          if (!document.execCommand('copy')) throw new Error('Clipboard access is unavailable.');
-        } finally {
-          input.remove();
-        }
-      }
-      copyButton.classList.add('is-copied');
-      if (copyLabel) copyLabel.textContent = 'Copied';
-      copyResetTimer = window.setTimeout(() => {
-        copyButton.classList.remove('is-copied');
-        if (copyLabel) copyLabel.textContent = 'Copy email';
-      }, 2000);
-    } catch (error) {
-      copyButton.classList.add('is-copy-error');
-      copyButton.title = `Unable to copy. Email: ${email}`;
-      copyButton.setAttribute('aria-label', `Unable to copy email. Address: ${email}`);
-      if (copyLabel) copyLabel.textContent = 'Copy failed';
-      console.error('Unable to copy the contact email address.', error);
+  }
+  document.addEventListener('click', (event) => {
+    if (!navDropdown.contains(event.target)) {
+      navDropdown.open = false;
+    } else if (event.target.closest('.nav-dropdown-menu a')) {
+      window.setTimeout(() => { navDropdown.open = false; }, 0);
     }
   });
-}
-
-// Mobile nav
-function toggleMobileNav() {
-  const btn = document.getElementById('navHamburger');
-  const overlay = document.getElementById('navMobileOverlay');
-  const isOpen = overlay.classList.contains('open');
-  btn.classList.toggle('open', !isOpen);
-  overlay.classList.toggle('open', !isOpen);
-  btn.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
-  document.body.style.overflow = isOpen ? '' : 'hidden';
-}
-function closeMobileNav() {
-  const btn = document.getElementById('navHamburger');
-  btn.classList.remove('open');
-  btn.setAttribute('aria-expanded', 'false');
-  document.getElementById('navMobileOverlay').classList.remove('open');
-  document.body.style.overflow = '';
+  navDropdown.addEventListener('focusout', (event) => {
+    if (!navDropdown.contains(event.relatedTarget)) navDropdown.open = false;
+  });
+  navDropdown.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navDropdown.open) {
+      event.preventDefault();
+      navDropdown.open = false;
+      navDropdown.querySelector('summary').focus();
+    }
+  });
 }
 
 // Stack cards animation — scroll-linked card stack
@@ -6314,7 +6284,8 @@ function initFigmaSections() {
     work: '#01_Selected_Work',
     about: '#02_About_Me',
     services: '#03_Services',
-    cta: '#04_Contact'
+    playroom: '#04_Playroom',
+    cta: '#05_Contact'
   };
   const frames = [...home.querySelectorAll('section')];
   const layoutsKey = 'paux-figma-layout-v1';
@@ -6554,8 +6525,35 @@ function initFigmaSections() {
   const backdrop = document.getElementById('workPanelBackdrop');
   const panel = document.getElementById('workPanel');
   const closeButton = document.getElementById('workPanelClose');
+  const panelContent = document.getElementById('workPanelContent');
+  const panelFrame = document.getElementById('workPanelFrame');
+  const panelHero = document.getElementById('workPanelHero');
   closeButton?.addEventListener('click', closeWorkPanel);
   backdrop?.addEventListener('click', closeWorkPanel);
+  panelFrame?.addEventListener('load', () => {
+    syncWorkPanelDetails();
+    if (panelFrame.getAttribute('src') === 'about:blank') return;
+    panelFrame.contentWindow?.addEventListener('scroll', () => {
+      if (panelFrame.contentWindow.scrollY > 0 && panelContent) {
+        panelContent.scrollTop = panelContent.scrollHeight - panelContent.clientHeight;
+      }
+    }, { passive: true });
+  });
+  panelHero?.addEventListener('click', (event) => {
+    const button = event.target.closest('.cs-toggle-btn[data-view]');
+    if (!button || !panelFrame) return;
+    const original = panelFrame.contentDocument?.querySelector(`.cs-toggle-btn[data-view="${button.dataset.view}"]`);
+    if (!original) {
+      console.error('Unable to change the case study reading mode.');
+      return;
+    }
+    original.click();
+    panelHero.querySelectorAll('.cs-toggle-btn').forEach((item) => {
+      const active = item.dataset.view === button.dataset.view;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && panel?.classList.contains('is-open')) closeWorkPanel();
   });
@@ -6565,6 +6563,38 @@ function initFigmaSections() {
 
 let lastWorkTrigger = null;
 const homeWorkPanelCards = [...document.querySelectorAll('#work .wcard[data-work-url]')];
+const homeAssetBase = new URL('.', document.baseURI);
+homeWorkPanelCards.forEach((card) => {
+  card.querySelectorAll('img[src]').forEach((image) => {
+    image.src = new URL(image.getAttribute('src'), homeAssetBase).href;
+  });
+});
+function syncWorkPanelDetails() {
+  const frame = document.getElementById('workPanelFrame');
+  const hero = document.getElementById('workPanelHero');
+  if (!frame || !hero || frame.getAttribute('src') === 'about:blank') return;
+  const caseHero = frame.contentDocument?.querySelector('.cs-hero');
+  const meta = caseHero?.querySelector('.cs-meta');
+  const toggle = caseHero?.querySelector('.cs-view-toggle');
+  if (!caseHero || !meta || !toggle) {
+    console.error('Unable to load the case study details in the overlay.');
+    return;
+  }
+  const info = document.createElement('div');
+  info.className = 'work-panel-info';
+  info.append(meta.cloneNode(true), toggle.cloneNode(true));
+  hero.querySelector('.work-panel-info')?.remove();
+  hero.append(info);
+  caseHero.style.display = 'none';
+}
+function setWorkPanelOrigin(panel, card) {
+  const rect = card.getBoundingClientRect();
+  const top = Math.max(0, Math.min(window.innerHeight, rect.top));
+  const right = Math.max(0, Math.min(window.innerWidth, window.innerWidth - rect.right));
+  const bottom = Math.max(0, Math.min(window.innerHeight, window.innerHeight - rect.bottom));
+  const left = Math.max(0, Math.min(window.innerWidth, rect.left));
+  panel.style.setProperty('--work-panel-origin', `${top}px ${right}px ${bottom}px ${left}px`);
+}
 function homeWorkCardForPath(pathname) {
   const match = pathname.match(/^\/work\/([^/]+)\/?$/);
   if (!match) return null;
@@ -6575,15 +6605,48 @@ function showHomeWorkPanel(card, trigger = card) {
   const backdrop = document.getElementById('workPanelBackdrop');
   const frame = document.getElementById('workPanelFrame');
   const heading = document.getElementById('workPanelTitle');
-  if (!panel || !backdrop || !frame || !heading) return;
+  const content = document.getElementById('workPanelContent');
+  const hero = document.getElementById('workPanelHero');
+  if (!panel || !backdrop || !frame || !heading || !content || !hero) return;
   lastWorkTrigger = trigger;
   heading.textContent = card.dataset.workTitle || 'Selected work';
-  const frameUrl = card.dataset.workUrl;
+  hero.replaceChildren(...Array.from(card.children, (child) => child.cloneNode(true)));
+  hero.querySelectorAll('img[src]').forEach((image) => {
+    image.src = new URL(image.getAttribute('src'), homeAssetBase).href;
+  });
+  hero.style.backgroundColor = getComputedStyle(card).backgroundColor;
+  const sourceThumb = card.querySelector('.wthumb');
+  const heroThumb = hero.querySelector('.wthumb');
+  if (sourceThumb && heroThumb) heroThumb.style.backgroundImage = getComputedStyle(sourceThumb).backgroundImage;
+  content.scrollTop = 0;
+  const frameUrl = window.location.protocol === 'file:'
+    ? new URL(card.dataset.workUrl.replace(/^\//, ''), window.location.href).href
+    : card.dataset.workUrl;
   if (frameUrl && frame.getAttribute('src') !== frameUrl) frame.src = frameUrl;
+  else syncWorkPanelDetails();
+  setWorkPanelOrigin(panel, card);
   backdrop.hidden = false;
+  const rect = card.getBoundingClientRect();
+  const cardVisible = rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+  if (document.startViewTransition && cardVisible && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    card.classList.add('work-transition-source');
+    const transition = document.startViewTransition(() => {
+      card.classList.remove('work-transition-source');
+      document.body.classList.add('work-panel-open');
+      panel.setAttribute('aria-hidden', 'false');
+      backdrop.classList.add('is-open');
+      panel.classList.add('is-open', 'work-transition-target');
+      document.getElementById('workPanelClose')?.focus();
+    });
+    transition.finished.then(() => {
+      panel.classList.remove('work-transition-target');
+    });
+    return;
+  }
   document.body.classList.add('work-panel-open');
   panel.setAttribute('aria-hidden', 'false');
   requestAnimationFrame(() => {
+    if (!document.body.classList.contains('work-panel-open')) return;
     backdrop.classList.add('is-open');
     panel.classList.add('is-open');
     document.getElementById('workPanelClose')?.focus();
@@ -6594,6 +6657,8 @@ function hideHomeWorkPanel() {
   const backdrop = document.getElementById('workPanelBackdrop');
   const frame = document.getElementById('workPanelFrame');
   if (!panel || !backdrop || !frame || !panel.classList.contains('is-open')) return;
+  const card = homeWorkCardForPath(window.location.pathname) || (lastWorkTrigger instanceof HTMLElement ? lastWorkTrigger.closest('.wcard') : null);
+  if (card) setWorkPanelOrigin(panel, card);
   panel.classList.remove('is-open');
   backdrop.classList.remove('is-open');
   panel.setAttribute('aria-hidden', 'true');
@@ -6603,14 +6668,14 @@ function hideHomeWorkPanel() {
       frame.src = 'about:blank';
       backdrop.hidden = true;
     }
-  }, 300);
+  }, 500);
   if (lastWorkTrigger instanceof HTMLElement) lastWorkTrigger.focus();
 }
 function openWorkPanel(url, title, trigger) {
   const card = homeWorkPanelCards.find((item) => item.dataset.workUrl === url);
   if (!card) return;
   const slug = card.dataset.workUrl?.split('/')[2];
-  if (slug && window.location.pathname !== `/work/${slug}`) {
+  if (slug && window.location.protocol !== 'file:' && window.location.pathname !== `/work/${slug}`) {
     window.history.pushState({ workCase: slug }, '', `/work/${slug}`);
   }
   showHomeWorkPanel(card, trigger);
@@ -6632,6 +6697,52 @@ window.addEventListener('popstate', () => {
   else hideHomeWorkPanel();
 });
 
+function initPlayroom() {
+  const section = document.getElementById('playroom');
+  const gallery = section?.querySelector('.playroom-gallery');
+  const previous = section?.querySelector('.playroom-prev');
+  const next = section?.querySelector('.playroom-next');
+  const status = section?.querySelector('.playroom-status');
+  if (!gallery || !previous || !next || !status) return;
+  const cards = [...gallery.querySelectorAll('.playroom-card')];
+  if (!cards.length) return;
+  gallery.querySelectorAll('img[src]').forEach((image) => {
+    image.src = new URL(image.getAttribute('src'), homeAssetBase).href;
+  });
+  let selected = 0;
+  const alignSelected = () => {
+    gallery.scrollTo({
+      left: cards[selected].offsetLeft,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    });
+  };
+  const select = (index) => {
+    selected = index;
+    gallery.style.setProperty('--playroom-ratio', cards[selected].style.getPropertyValue('--image-ratio'));
+    cards.forEach((card, cardIndex) => {
+      const active = cardIndex === selected;
+      card.classList.toggle('is-active', active);
+      card.setAttribute('aria-pressed', String(active));
+    });
+    previous.disabled = selected === 0;
+    next.disabled = selected === cards.length - 1;
+    status.textContent = `Design ${selected + 1} of ${cards.length}: ${cards[selected].getAttribute('aria-label').replace(/^Show /, '')}`;
+    requestAnimationFrame(alignSelected);
+  };
+  cards.forEach((card, index) => card.addEventListener('click', () => select(index)));
+  previous.addEventListener('click', () => select(selected - 1));
+  next.addEventListener('click', () => select(selected + 1));
+  gallery.addEventListener('transitionend', (event) => {
+    if (event.target === cards[selected] && event.propertyName === 'flex-basis') alignSelected();
+  });
+}
+
+function openExperienceTarget(id) {
+  if (id !== 'experience') return;
+  const details = document.querySelector('#experience > details');
+  if (details) details.open = true;
+}
+
 function initHomeSearch() {
   const overlay = document.getElementById('homeSearchOverlay');
   const input = document.getElementById('homeSearchInput');
@@ -6649,6 +6760,7 @@ function initHomeSearch() {
     { group: 'Pages', label: 'About me', target: 'about', terms: 'profile biography background' },
     { group: 'Pages', label: 'Experience', target: 'experience', terms: 'career roles background' },
     { group: 'Pages', label: 'Services', target: 'services', terms: 'ux audit product design web design branding' },
+    { group: 'Pages', label: 'Playroom', target: 'playroom', terms: 'more ui designs gallery experiments' },
     { group: 'Pages', label: 'Contact', target: 'cta', terms: 'email get in touch' },
     { group: 'Pages', label: 'Open interactive portfolio', href: '/portfolio/', terms: 'portfolio more details' }
   ];
@@ -6676,6 +6788,7 @@ function initHomeSearch() {
     } else if (command.project) {
       openWorkPanel(command.project.dataset.workUrl, command.label, command.project);
     } else if (command.target) {
+      openExperienceTarget(command.target);
       document.getElementById(command.target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
@@ -6900,7 +7013,7 @@ function bootHome() {
   initFigmaSections();
   initAboutHowWork();
   initDraggableCards('#overview .hero-sticky-notes', '.hero-sticky-note');
-  initCTAInteractions();
+  initPlayroom();
   initHomeSearch();
   if (new URLSearchParams(window.location.search).get('search') === '1') {
     document.getElementById('homeSearchTrigger')?.click();
@@ -6908,6 +7021,7 @@ function bootHome() {
   initUserReactions();
   const hash = window.location.hash.replace('#', '');
   if (hash) {
+    openExperienceTarget(hash);
     setTimeout(() => {
       const el = document.getElementById(hash);
       if (el) el.scrollIntoView({ behavior: 'smooth' });

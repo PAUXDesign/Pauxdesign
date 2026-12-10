@@ -1,17 +1,18 @@
 /* Shared presentation for the original, content-complete static case studies. */
 :root {
-  --case-canvas: #d9dae2;
   --case-surface: #ffffff;
   --case-dot: rgba(112, 89, 220, 0.14);
-  --case-shadow: 0 12px 30px rgba(38, 30, 72, 0.10);
 }
-.case-study { background: var(--case-canvas); letter-spacing: 0; }
+.case-study {
+  background: var(--bg) radial-gradient(var(--case-dot) 0.8px, transparent 0.9px) 0 0 / 18px 18px;
+  letter-spacing: 0;
+}
 .case-study *, .case-study *::before, .case-study *::after { box-sizing: border-box; }
 .case-study .cs-page {
-  margin: 8px; padding: 0; border: 1px solid var(--border2); border-radius: 26px;
-  background: var(--bg); background-image: radial-gradient(var(--case-dot) 0.8px, transparent 0.9px);
-  background-size: 18px 18px; box-shadow: var(--case-shadow);
+  margin: 0; padding: 0; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none;
 }
+.case-study > footer { background: transparent; }
 .case-study .cs-hero { background: transparent; padding: 24px 0 22px; }
 .case-study .cs-hero .container {
   width: calc(100% - 64px); max-width: 1060px; margin: 0 auto;
@@ -64,6 +65,8 @@
 .case-study :is(.cs-col, .cs-step, .cs-insight, .cs-challenge-card, .cs-persona, .cs-stat-card, .cs-research-stat, .cs-ab-card, .cs-heuristic-item, .cs-stage, .cs-how-step) { border-radius: 8px; background: var(--case-surface); }
 .case-study :is(.cs-two, .cs-insight-grid, .cs-steps) { gap: 16px; }
 .case-study :is(.cs-img-ref, .cs-mockup-full, .cs-img-block, .cs-design-system-img, .cs-table-wrap, .cs-insight-card) { border-radius: 8px; }
+.case-study .cs-img-ref-full img { height: auto; }
+.case-study .cs-img-ref-full:hover img { transform: none; }
 .case-study .cs-mockup-full { width: calc(100% - 64px); max-width: 1060px; margin: 0 auto 32px; background: var(--case-surface); }
 .case-study .cs-mockup-full img { object-fit: contain; }
 .case-study :is(.cs-hmw, .cs-quote, .cs-question) { background: var(--bg-accent); color: var(--dark); border-radius: 0; border-left: 3px solid var(--accent); padding: 20px 24px; }
@@ -82,7 +85,6 @@
   .case-study:not(.view-quick) :is(.cs-hero .container,.cs-hero-cover) { width: calc(100% - 64px); margin: 0 auto; }
 }
 @media (max-width: 700px) {
-  .case-study .cs-page { margin: 0; border: 0; border-radius: 0; }
   .case-study .cs-hero { padding-top: 20px; }
   .case-study :is(.cs-hero .container,.cs-hero-cover,.cs-body,.cs-mockup-full) { width: calc(100% - 40px); }
   .case-study .cs-title { font-size: 28px; }
@@ -105,4 +107,4 @@
 @media (prefers-reduced-motion: reduce) {
   .case-study { scroll-behavior: auto; }
   .case-study * { scroll-behavior: auto; }
-}.case-study .cs-hero-cover-enterprise img { max-height: none; }
+}

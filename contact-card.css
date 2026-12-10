@@ -1,0 +1,232 @@
+:is(#page-home, .case-study) #cta.cta-section {
+  display: block;
+  width: var(--figma-width, calc(100% - 48px));
+  min-height: 0;
+  overflow: visible;
+  padding: 0 var(--figma-section-side-padding);
+  background: transparent;
+  background-image: none;
+}
+:is(#page-home, .case-study) #cta.cta-section::before,
+:is(#page-home, .case-study) #cta.cta-section::after,
+:is(#page-home, .case-study) #cta .cta-bg-orb {
+  display: none;
+}
+:is(#page-home, .case-study) #cta > .container {
+  width: 100%;
+  max-width: none;
+}
+:is(#page-home, .case-study) #cta .cta-inner-dark {
+  box-sizing: border-box;
+  display: grid;
+  width: 100%;
+  max-width: none;
+  min-height: 408px;
+  margin: 0;
+  padding: clamp(24px, 4vw, 48px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+  align-items: center;
+  gap: 28px;
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 26px rgba(38, 30, 72, 0.045);
+  text-align: left;
+  transform: none;
+  transition: none;
+}
+:is(#page-home, .case-study) #cta .cta-copy {
+  min-width: 0;
+}
+:is(#page-home, .case-study) #cta .cta-avail-badge {
+  margin-bottom: 20px;
+  border-color: var(--border2);
+  background: rgba(112, 89, 220, 0.07);
+  color: var(--dark);
+}
+:is(#page-home, .case-study) #cta .cta-big-headline {
+  max-width: 600px;
+  margin-bottom: 16px;
+  color: var(--dark);
+  font-size: clamp(32px, 4.2vw, 56px);
+}
+:is(#page-home, .case-study) #cta .cta-big-headline em {
+  color: var(--accent);
+}
+:is(#page-home, .case-study) #cta .cta-big-sub {
+  max-width: 520px;
+  margin: 0 0 24px;
+  color: var(--mid);
+  text-align: left;
+}
+:is(#page-home, .case-study) #cta .cta-btn-row {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+:is(#page-home, .case-study) #cta .cta-copy-email {
+  min-height: 44px;
+  gap: 8px;
+  padding: 10px 16px;
+  border-style: dashed;
+  border-radius: 11px;
+}
+:is(#page-home, .case-study) #cta .cta-copy-email.is-copied {
+  border-color: rgba(35, 122, 67, 0.4);
+  background: rgba(88, 219, 105, 0.14);
+  color: #237a43;
+}
+:is(#page-home, .case-study) #cta .cta-copy-email.is-copy-error {
+  border-color: rgba(160, 48, 48, 0.35);
+  background: rgba(160, 48, 48, 0.08);
+  color: #9b3030;
+}
+:is(#page-home, .case-study) #cta .cta-copy-email svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:is(#page-home, .case-study) #cta .cta-notes-board {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 340px;
+}
+:is(#page-home, .case-study) #cta .cta-note {
+  --drag-x: 0px;
+  --drag-y: 0px;
+  position: absolute;
+  width: min(290px, 78%);
+  min-height: 140px;
+  padding: 17px 18px;
+  border: 1px solid rgba(112, 89, 220, 0.22);
+  border-radius: 14px;
+  background: #f3f2ff;
+  box-shadow: 0 10px 24px rgba(38, 30, 72, 0.1);
+  color: var(--dark);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transform: translate3d(var(--drag-x), var(--drag-y), 0) rotate(var(--note-rotation));
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+:is(#page-home, .case-study) #cta .cta-note:hover {
+  border-color: rgba(112, 89, 220, 0.48);
+  box-shadow: 0 14px 28px rgba(38, 30, 72, 0.15);
+}
+:is(#page-home, .case-study) #cta .cta-note:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+:is(#page-home, .case-study) #cta .cta-note.is-dragging {
+  z-index: 5;
+  cursor: grabbing;
+  transition: none;
+}
+:is(#page-home, .case-study) #cta .cta-note-send {
+  top: 2px;
+  left: max(0px, calc(100% - 302px));
+  z-index: 1;
+  --note-rotation: 1deg;
+}
+:is(#page-home, .case-study) #cta .cta-note-reply {
+  top: 104px;
+  left: 0;
+  z-index: 2;
+  --note-rotation: -2.5deg;
+}
+:is(#page-home, .case-study) #cta .cta-note-open {
+  top: 202px;
+  left: calc(100% - 270px);
+  z-index: 3;
+  width: min(270px, 72%);
+  --note-rotation: 9deg;
+}
+:is(#page-home, .case-study) #cta .cta-note-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--accent);
+  font: 700 9px/1.2 var(--font-meta);
+  letter-spacing: 0.12em;
+}
+:is(#page-home, .case-study) #cta .cta-note h3 {
+  margin: 0 0 5px;
+  color: var(--dark);
+  font: 700 19px/1.18 var(--font-sans);
+  letter-spacing: -0.035em;
+}
+:is(#page-home, .case-study) #cta .cta-note p {
+  margin: 0;
+  color: var(--mid);
+  font: 12px/1.4 var(--font-sans);
+}
+@container (max-width: 760px) {
+  :is(#page-home, .case-study) #cta .cta-inner-dark {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  :is(#page-home, .case-study) #cta .cta-notes-board {
+    min-height: 360px;
+  }
+  :is(#page-home, .case-study) #cta .cta-btn-row {
+    flex-direction: row;
+    align-items: center;
+  }
+  :is(#page-home, .case-study) #cta .cta-btn-row .btn {
+    width: auto;
+  }
+}
+@container (max-width: 420px) {
+  :is(#page-home, .case-study) #cta .cta-notes-board {
+    min-height: 384px;
+  }
+  :is(#page-home, .case-study) #cta .cta-note-send {
+    left: 10%;
+    width: min(238px, 88%);
+  }
+  :is(#page-home, .case-study) #cta .cta-note-reply {
+    left: 4px;
+    width: min(238px, 88%);
+  }
+  :is(#page-home, .case-study) #cta .cta-note-open {
+    left: 8%;
+    width: min(220px, 82%);
+  }
+}
+
+.case-study > .cta-scroll-wrap {
+  height: auto;
+  margin: 52px auto 24px;
+  container-type: inline-size;
+}
+.case-study > .cta-scroll-wrap > .cta-sticky {
+  position: relative;
+  top: auto;
+  height: auto;
+  min-height: 0;
+}
+.case-study #cta.cta-section {
+  --figma-section-side-padding: 32px;
+  width: calc(100% - 48px);
+  max-width: calc(100% - 32px);
+  margin: 0 auto;
+}
+@media (max-width: 700px) {
+  .case-study #cta.cta-section {
+    --figma-section-side-padding: 18px;
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+  }
+  .case-study #cta .cta-inner-dark { padding: 22px; border-radius: 16px; }
+  .case-study #cta .cta-btn-row { flex-direction: column; align-items: stretch; }
+  .case-study #cta .cta-btn-row .btn { width: 100%; justify-content: center; }
+}
