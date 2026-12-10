@@ -11,6 +11,10 @@
     --border: rgba(222, 215, 255, 0.12);
     --border2: rgba(222, 215, 255, 0.22);
     --accent: #c2b2ff;
+    --work-tone-1: #354b77;
+    --work-tone-2: #3e2d71;
+    --work-tone-3: #225d80;
+    --work-tone-4: #306448;
     --case-surface: #211f31;
     --case-dot: rgba(194, 178, 255, 0.12);
     --grad-hero: radial-gradient(115% 300% at 50% 90%, #30294b 0%, #1b1929 24.6%);

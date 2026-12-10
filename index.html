@@ -90,6 +90,10 @@
   --border2:   rgba(38, 30, 72, 0.14);
   --green:     #58DB69;
   --accent:    #7059DC;
+  --work-tone-1: #485e94;
+  --work-tone-2: #49318e;
+  --work-tone-3: #3287bf;
+  --work-tone-4: #438c60;
 
   /* ─── Gradient tokens ─── */
   --grad-hero: radial-gradient(115% 300% at 50% 90%, #cbcefa 0%, #FAFAFC 24.6%);
@@ -3544,10 +3548,10 @@ body {
   grid-column: 1 / -1;
   min-height: 300px;
 }
-#work .work-featured > .wcard:nth-child(1) { --work-tone: #485e94; }
-#work .work-featured > .wcard:nth-child(2) { --work-tone: #49318e; }
-#work .work-featured > .wcard:nth-child(3) { --work-tone: #3287bf; }
-#work .work-featured > .wcard:nth-child(4) { --work-tone: #438c60; }
+#work .work-featured > .wcard:nth-child(1) { --work-tone: var(--work-tone-1); }
+#work .work-featured > .wcard:nth-child(2) { --work-tone: var(--work-tone-2); }
+#work .work-featured > .wcard:nth-child(3) { --work-tone: var(--work-tone-3); }
+#work .work-featured > .wcard:nth-child(4) { --work-tone: var(--work-tone-4); }
 #work .work-featured > .wcard:hover {
   box-shadow: 0 14px 32px rgba(38, 30, 72, 0.16);
 }
@@ -3583,32 +3587,32 @@ body {
 #work .work-featured .wthumb img {
   position: absolute;
   width: auto;
-  height: 72%;
-  max-width: 62%;
+  height: 90%;
+  max-width: 75%;
   object-fit: contain;
   object-position: bottom;
   filter: drop-shadow(0 8px 10px rgba(20, 17, 40, 0.25));
 }
 #work .work-featured .wthumb img:first-child {
   left: 3%;
-  bottom: 10%;
+  bottom: 0;
   border-radius: 12px;
 }
 #work .work-featured .wthumb img:last-child {
   right: 0;
   bottom: 0;
-  height: 75%;
+  height: 96%;
 }
 #work .work-featured .wthumb.t2 img:first-child,
 #work .work-featured .wthumb.t3 img:first-child {
   left: 50%;
-  transform: translateX(-85%);
+  transform: translateX(-75%);
 }
 #work .work-featured .wthumb.t2 img:last-child,
 #work .work-featured .wthumb.t3 img:last-child {
   left: 50%;
   right: auto;
-  transform: translateX(-20%);
+  transform: translateX(-30%);
 }
 #work .work-featured .wthumb.t4 { background-image: url('Public/Images/rover.png'); }
 #work .work-featured .wcard:hover .wthumb {
@@ -3667,14 +3671,16 @@ body {
     height: 190px;
     border-radius: 0;
   }
+  #work .work-featured .wthumb.t2,
+  #work .work-featured .wthumb.t3 { height: 230px; }
   #work .work-featured .wthumb img:first-child {
     left: 50%;
-    transform: translateX(-85%);
+    transform: translateX(-75%);
   }
   #work .work-featured .wthumb img:last-child {
     left: 50%;
     right: auto;
-    transform: translateX(-20%);
+    transform: translateX(-30%);
   }
   #work .work-featured .wthumb img { filter: none; }
 }
@@ -6712,7 +6718,7 @@ function showHomeWorkPanel(card, trigger = card) {
   hero.querySelectorAll('img[src]').forEach((image) => {
     image.src = new URL(image.getAttribute('src'), homeAssetBase).href;
   });
-  hero.style.backgroundColor = getComputedStyle(card).backgroundColor;
+  hero.style.backgroundColor = `var(--work-tone-${homeWorkPanelCards.indexOf(card) + 1})`;
   const sourceThumb = card.querySelector('.wthumb');
   const heroThumb = hero.querySelector('.wthumb');
   if (sourceThumb && heroThumb) heroThumb.style.backgroundImage = getComputedStyle(sourceThumb).backgroundImage;
