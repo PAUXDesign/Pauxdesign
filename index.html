@@ -3756,7 +3756,7 @@ body {
   padding: 0;
   border: 0;
   border-radius: 14px;
-  background: #e9e9f1;
+  background: var(--bg);
   cursor: pointer;
   transition: flex-basis 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -5143,6 +5143,9 @@ body.work-panel-open {
   }
 }
 </style>
+<link rel="stylesheet" href="./theme-controls.css">
+<link rel="stylesheet" href="./theme-dark.css" id="theme-dark-styles" media="(prefers-color-scheme: dark)">
+<script src="./theme.js"></script>
 </head>
 
 <body>

@@ -1,0 +1,153 @@
+@media screen {
+  :root {
+    color-scheme: dark;
+    --dark: #f2f0ff;
+    --mid: #c4bfd9;
+    --light: #aaa4c1;
+    --bg: #12111b;
+    --bg-soft: #1b1929;
+    --bg-tint: #1b1929;
+    --bg-accent: #302b48;
+    --border: rgba(222, 215, 255, 0.12);
+    --border2: rgba(222, 215, 255, 0.22);
+    --accent: #c2b2ff;
+    --case-surface: #211f31;
+    --case-dot: rgba(194, 178, 255, 0.12);
+    --grad-hero: radial-gradient(115% 300% at 50% 90%, #30294b 0%, #1b1929 24.6%);
+    --grad-soft: radial-gradient(50% 42% at 50% 58.6%, #30294b 0%, #1b1929 100%);
+  }
+
+  body,
+  body.contact-page-body,
+  body.work-listing-page { background-color: #0c0b12; }
+  body.case-study { background-color: var(--bg); }
+
+  img[src$="/logo.png"] {
+    content: url("./Public/Images/logo-dark.png");
+  }
+  img[src$="/logo-name.png"] { filter: brightness(0) invert(1); }
+
+  body.page-grid-bg::before,
+  .work-page-surface::before {
+    background-image:
+      linear-gradient(to right, rgba(194, 178, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(194, 178, 255, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+    opacity: 1;
+  }
+  #page-home::before,
+  .contact-page-surface::before {
+    background-image: radial-gradient(rgba(194, 178, 255, 0.1) 0.8px, transparent 0.9px);
+    background-size: 18px 18px;
+    opacity: 1;
+  }
+  body.contact-page-body::before { background: none; }
+  .contact-page-surface,
+  .work-page-surface { background: var(--bg); }
+
+  body .nav-inner,
+  body .nav-inner.nav--scrolled,
+  body.contact-page-body .nav-inner,
+  body.work-listing-page .nav-inner {
+    background: rgba(27, 25, 41, 0.96);
+    border-color: var(--border2);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24), 0 0 12px rgba(194, 178, 255, 0.04);
+  }
+  body .nav-inner::before,
+  body.contact-page-body .nav-inner::before,
+  body.work-listing-page .nav-inner::before { background: none; }
+  body .nav-mobile-overlay,
+  .nav-dropdown-menu,
+  .home-search-dialog,
+  .home-search-egg-inner,
+  .user-reaction-picker { background: #211f31; }
+  .user-reaction-tooltip { background: #302b48; color: var(--dark); }
+  body .nav-search-trigger,
+  body .nav-search-trigger kbd,
+  body:is(.contact-page-body, .work-listing-page) .nav-search-trigger,
+  body:is(.contact-page-body, .work-listing-page) .nav-search-trigger kbd,
+  .work-panel-head,
+  .work-panel-close { background: #302b48; }
+  .btn-dark,
+  .nav-mobile-overlay .btn-dark { background: #6249c6; color: #fff; }
+  .btn-dark:hover,
+  .nav-mobile-overlay .btn-dark:hover { background: #765ed7; color: #fff; }
+  .btn-outline:hover,
+  .footer-social-link:hover { background: #302b48; }
+
+  .hero-copy { --hero-frame-fill: #211f31; }
+  .hero-badge { color: #97e6a3; }
+  .hero-editor-cursor span,
+  .contact-editor-cursor span { background: #6249c6; }
+  .hero-mobile-cards .hs-card,
+  .ha-outer .hs-card,
+  .work-intro-card,
+  .about-card,
+  .about-tool,
+  .about-language,
+  .experience-list,
+  .testimonial-card,
+  .playroom-controls button {
+    background-color: #211f31;
+  }
+  .about-card-how { background-color: #211f31; }
+  .about-experience-item::before { background: #211f31; }
+  .about-how-step { background: #29263b; }
+  .about-how-step:is(:hover, :focus-visible, .is-active) { background: #302b48; }
+  .testimonial-avatar { background: #393154; }
+  #services .svc-item,
+  #services .svc-item:hover { background: #211f31; }
+  .work-listing-page .wcard { background: #211f31; }
+  .hero-sticky-note-1 { background: #403925; }
+  .hero-sticky-note-2 { background: #302947; }
+  .hero-sticky-note-3 { background: #243a32; }
+
+  :is(#page-home, .case-study) #cta .cta-inner-dark { background: #211f31; }
+  :is(#page-home, .case-study) #cta .cta-note { background: #302947; }
+  :is(#page-home, .case-study) #cta .cta-copy-email.is-copied { color: #94e8ac; }
+  :is(#page-home, .case-study) #cta .cta-copy-email.is-copy-error { color: #ffaaaa; }
+
+  .legal-card,
+  .thanks-card,
+  .notfound-card { background: #211f31; }
+  .legal-card::before,
+  .thanks-card::before,
+  .notfound-card::before { background: rgba(194, 178, 255, 0.04); }
+
+  .contact-card::before { background: #211f31; }
+  .contact-ai-orb-core { background: #302b48; }
+  .contact-page-body .msg-main,
+  .contact-page-body .msg-head,
+  .contact-page-body .msg-chat,
+  .contact-page-body .contact-ai-dash-thread:not(:empty),
+  .contact-page-body .contact-ai-after-send { background: #211f31; }
+  .contact-page-body .contact-ai-dash .msg-sidebar,
+  .contact-page-body .contact-ai-mini-fields { background: #1b1929; }
+  .contact-page-body :is(.msg-ico-btn, .contact-ai-rail-toggle, .contact-ai-emoji-menu,
+    .msg-composer-box, .msg-composer-box:focus-within, .msg-composer-bar,
+    .contact-ai-dash .msg-composer-bar, .msg-row:not(.msg-user) .msg-bubble) {
+    background: #302b48;
+  }
+  .contact-page-body :is(input, select) { background: #302b48; color: var(--dark); }
+  .contact-page-body textarea { color: var(--dark); }
+  .contact-page-body :is(input, textarea)::placeholder { color: #aaa4c1; }
+  .contact-error { color: #ffaaaa; }
+
+  .case-study .cs-toggle-btn.active .cs-toggle-btn-label,
+  .case-study .cs-toggle-btn.active .cs-toggle-btn-name,
+  .case-study .cs-index-item:hover .cs-index-label { color: var(--dark); }
+  .case-study :is(.cs-stat-card-num, .cs-research-stat-num, .cs-persona h4, .cs-tree-bar-val, .cs-note,
+    .cs-bench-table td:first-child, .cs-table td:first-child) { color: var(--dark); }
+  .case-study :is(.cs-stat-card-label, .cs-research-stat-label, .cs-persona p,
+    .cs-persona ul, .cs-quote-user, .cs-tree-task-desc,
+    .cs-bench-table td, .cs-table td, .cs-heuristic-item, .cs-ab-verdict) { color: var(--mid); }
+  .case-study .cs-table td:first-child { color: var(--dark); }
+  .case-study .cs-table { background: #211f31; }
+  .case-study :is(.cs-quote-user, .cs-tree-task, .cs-note,
+    .cs-img-block-caption, .cs-img-grid-caption) { background: #302b48; }
+  .case-study :is(.cs-table tbody tr:hover td, .cs-table .highlight-row td) {
+    background: #302b48;
+  }
+  .case-study .cs-cta .btn-white { background: #6249c6; color: #fff; }
+  .case-study :is(h4, td)[style*="color: #261E48"] { color: var(--dark) !important; }
+}
