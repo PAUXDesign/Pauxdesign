@@ -180,6 +180,8 @@ body.contact-page-body::before {
   margin: 0 auto;
 }
 .contact-card {
+  --cursor-rest-top: 70px;
+  --cursor-rest-left: calc(50% + 110px);
   background: transparent;
   border: 1px solid transparent;
   border-radius: 16px;
@@ -727,6 +729,10 @@ body.contact-page-body::before {
 .contact-error.show { display: block; }
 
 @media (max-width: 840px) {
+  .contact-card {
+    --cursor-rest-top: 60px;
+    --cursor-rest-left: calc(50% + 65px);
+  }
   .msg-dash {
     grid-template-columns: 1fr;
     min-height: auto;
