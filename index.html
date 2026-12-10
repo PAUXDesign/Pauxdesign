@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="/Public/Images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/Public/Images/icon-192.png">
 <link rel="icon" href="/Public/Images/icon.png" type="image/png">
-<title>PAUX Design — Freelance Product Designer | UX Audit &amp; SaaS Design, London</title>
+<title>PAUX Design — Product Designer </title>
 <meta name="description" content="Freelance Product Designer in London specialising in AI, B2B SaaS and complex digital products. Product strategy, UX/UI and end-to-end product design."><meta name="keywords" content="freelance product designer London, UX audit service, SaaS UX designer, product design for startups, UI UX designer freelance, portfolio design, B2B SaaS designer">
 <meta name="author" content="Paula Alonso — PAUX Design">
 <meta name="robots" content="index, follow">
@@ -72,6 +72,8 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Manrope:wght@300;400;500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./contact-card.css">
+<link rel="stylesheet" href="./nav-dropdown.css">
+<script defer src="./nav-dropdown.js"></script>
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -316,44 +318,6 @@ nav {
   align-items: center;
   gap: 12px;
   min-width: 0;
-}
-.nav-dropdown { position: relative; }
-.nav-dropdown summary { padding: 12px 18px; list-style: none; }
-.nav-dropdown summary::-webkit-details-marker { display: none; }
-.nav-dropdown summary svg { width: 12px; height: 12px; transition: transform 180ms ease; }
-.nav-dropdown[open] summary svg { transform: rotate(180deg); }
-.nav-dropdown-menu {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  width: 190px;
-  padding: 6px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 14px 34px rgba(38, 30, 72, 0.13);
-}
-.nav-dropdown-menu a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 7px;
-  color: var(--dark);
-  font-size: 13px;
-  text-decoration: none;
-}
-.nav-dropdown-menu a:hover,
-.nav-dropdown-menu a:focus-visible { background: var(--bg-soft); color: var(--accent); }
-.nav-dropdown-menu svg {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 auto;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 .nav-search-trigger {
   display: flex;
@@ -3609,7 +3573,7 @@ body {
   width: calc(100% - 24px);
   border-radius: 10px 10px 10px 0;
 }
-#work .work-featured .wthumb.t1 { background-image: url('Public/Images/cardwork1.png'); }
+#work .work-featured .wthumb.t1 { background-image: url('Public/Images/work-cards/enterprise.png'); }
 #work .work-featured .wthumb.t2,
 #work .work-featured .wthumb.t3 {
   height: 100%;
@@ -3712,6 +3676,7 @@ body {
     right: auto;
     transform: translateX(-20%);
   }
+  #work .work-featured .wthumb img { filter: none; }
 }
 #playroom .playroom-heading {
   display: flex;
@@ -4367,13 +4332,6 @@ body {
     transform: translateX(-50%) scale(1.08);
   }
 }
-#services .services-panel {
-  padding: clamp(20px, 3vw, 32px);
-  border: 1px solid var(--border2);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 8px 26px rgba(38, 30, 72, 0.045);
-}
 #services .services-panel > h2 {
   margin-bottom: 12px;
   font-size: clamp(24px, 3vw, 36px);
@@ -4393,11 +4351,16 @@ body {
   min-height: 218px;
   padding: 18px;
   border-radius: 16px;
-  background: #fbfbfd;
+  background: #fff;
   box-shadow: 0 4px 16px rgba(38, 30, 72, 0.04);
+  cursor: pointer;
 }
 #services .svc-item:hover {
   background: #fff;
+}
+#services .svc-item:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 #services .svc-item-num {
   margin-bottom: 14px;
@@ -4446,6 +4409,91 @@ body {
   #services .svc-list {
     grid-template-columns: 1fr;
   }
+}
+.testimonials-heading {
+  margin-bottom: 24px;
+}
+.testimonials-viewport {
+  overflow-x: auto;
+  padding: 4px 0 16px;
+}
+.testimonials-viewport.is-animated { overflow: hidden; }
+.testimonials-track {
+  display: flex;
+  width: max-content;
+}
+.testimonials-list {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: 16px;
+  padding-right: 16px;
+}
+.is-animated .testimonials-track {
+  animation: testimonials-scroll 75s linear infinite;
+}
+.is-animated:hover .testimonials-track {
+  animation-play-state: paused;
+}
+@keyframes testimonials-scroll {
+  to { transform: translateX(-50%); }
+}
+.testimonial {
+  display: grid;
+  width: min(430px, calc(100vw - 90px));
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.testimonial-avatar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #e8e4fa;
+  box-shadow: 0 4px 14px rgba(38, 30, 72, 0.1);
+  color: var(--accent);
+  font: 600 15px/1 var(--font-sans);
+}
+.testimonial-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px 24px 24px 24px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(38, 30, 72, 0.06);
+}
+.testimonial-name {
+  margin-bottom: 10px;
+  color: var(--dark);
+  font: 600 14px/1.3 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.testimonial-quote {
+  margin: 0;
+  color: var(--dark);
+  font: 13px/1.6 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.testimonial-company {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--mid);
+  font: 11px/1.5 var(--font-meta);
+}
+@media (min-width: 561px) {
+  .is-animated .testimonials-track { animation-duration: 90s; }
+}
+@media (max-width: 560px) {
+  .testimonial { width: min(350px, calc(100vw - 90px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonials-viewport.is-animated { overflow-x: auto; }
+  .is-animated .testimonials-track { animation: none; }
+  .testimonials-list[aria-hidden="true"] { display: none; }
 }
 #page-home > .cta-scroll-wrap {
   height: auto;
@@ -4612,42 +4660,21 @@ html.is-in-hero .user-reaction-trigger { display: grid; }
   box-shadow: none;
   visibility: hidden;
   pointer-events: none;
-  clip-path: inset(var(--work-panel-origin, 0 0 0 100%) round 18px);
-  transition: clip-path 500ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 500ms;
+  transform-origin: top left;
+  transform: var(--work-panel-origin, translate3d(100vw, 0, 0));
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 420ms;
 }
 body.work-panel-open {
   overflow: hidden;
 }
+.work-panel.is-preparing {
+  transition: none;
+}
 .work-panel.is-open {
   visibility: visible;
   pointer-events: auto;
-  clip-path: inset(0 round 0);
+  transform: translate3d(0, 0, 0) scale(1);
   transition-delay: 0s;
-}
-.work-transition-source,
-.work-panel.is-open.work-transition-target .work-panel-hero {
-  view-transition-name: work-case;
-}
-.work-panel.is-open.work-transition-target {
-  transition: none;
-}
-::view-transition-group(work-case) {
-  animation-duration: 720ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-::view-transition-old(work-case) {
-  animation: work-card-out 720ms both;
-}
-::view-transition-new(work-case) {
-  animation: work-panel-in 720ms both;
-}
-@keyframes work-card-out {
-  0%, 45% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes work-panel-in {
-  0%, 35% { opacity: 0; }
-  100% { opacity: 1; }
 }
 .work-panel-head {
   display: flex;
@@ -5008,10 +5035,6 @@ body.work-panel-open {
     width: calc(100% - 24px);
     max-width: calc(100vw - 24px);
   }
-  #services .services-panel {
-    padding: 18px;
-    border-radius: 16px;
-  }
   #services .svc-item {
     padding: 16px;
   }
@@ -5368,37 +5391,37 @@ body.work-panel-open {
       <p class="sub reveal reveal-d2">From a UX audit to a full product build or a new website, I work from where you are, not from a fixed template.</p>
 
       <div class="svc-list">
-        <article class="svc-item reveal">
+        <a href="./contact/index.html?topic=ux-audit" class="svc-item reveal-fade" aria-label="Let's talk about UX Audit">
           <div class="svc-item-num">01</div>
           <span class="svc-item-tag-line">Quick win</span>
           <h2 class="svc-item-name">UX Audit</h2>
           <p class="svc-item-desc">Your product is live, but users aren't converting or staying. I find where the experience breaks — and what to fix first.</p>
-          <a href="/contact/?topic=ux-audit" class="svc-item-link">Let's talk</a>
-        </article>
+          <span class="svc-item-link">Let's talk</span>
+        </a>
 
-        <article class="svc-item reveal reveal-d1">
+        <a href="./contact/index.html?topic=product-design" class="svc-item reveal-fade reveal-d1" aria-label="Let's talk about Product Design">
           <div class="svc-item-num">02</div>
           <span class="svc-item-tag-line">End-to-end · Most popular</span>
           <h2 class="svc-item-name">Product Design</h2>
           <p class="svc-item-desc">For SaaS, apps and AI-powered products — from discovery to high-fidelity UI your team can build and users can navigate.</p>
-          <a href="/contact/?topic=product-design" class="svc-item-link">Let's talk</a>
-        </article>
+          <span class="svc-item-link">Let's talk</span>
+        </a>
 
-        <article class="svc-item reveal reveal-d2">
+        <a href="./contact/index.html?topic=web-design" class="svc-item reveal-fade reveal-d2" aria-label="Let's talk about Web Design &amp; Build">
           <div class="svc-item-num">03</div>
           <span class="svc-item-tag-line">Full presence</span>
           <h2 class="svc-item-name">Web Design &amp; Build</h2>
           <p class="svc-item-desc">A website with sharp messaging, a strong visual identity, and a Framer build ready to launch.</p>
-          <a href="/contact/?topic=web-design" class="svc-item-link">Let's talk</a>
-        </article>
+          <span class="svc-item-link">Let's talk</span>
+        </a>
 
-        <article class="svc-item reveal reveal-d3">
+        <a href="./contact/index.html?topic=branding" class="svc-item reveal-fade reveal-d3" aria-label="Let's talk about Branding">
           <div class="svc-item-num">04</div>
           <span class="svc-item-tag-line">Identity &amp; direction</span>
           <h2 class="svc-item-name">Branding</h2>
           <p class="svc-item-desc">An intentional visual identity and brand system that scales from pitch deck to product UI.</p>
-          <a href="/contact/?topic=branding" class="svc-item-link">Let's talk</a>
-        </article>
+          <span class="svc-item-link">Let's talk</span>
+        </a>
       </div>
     </div>
   </div>
@@ -5429,8 +5452,8 @@ body.work-panel-open {
             <p class="wc-desc">A personalized learning experience powered by AI. - Data Hatch </p>
           </div>
           <div class="wthumb t2" role="img" aria-label="Mila AI app preview">
-            <img src="Public/Images/Gemini_Generated_Image_l6hd7el6hd7el6hd%201.png" alt="">
-            <img src="Public/Images/Gemini_Generated_Image_v664jgv664jgv664%201.png" alt="">
+            <img src="Public/Images/work-cards/mila-one.png" alt="">
+            <img src="Public/Images/work-cards/mila-two.png" alt="">
           </div>
       </div>
       <div class="wcard reveal-scale" data-work-url="/work/joblink/index.html" data-work-title="JobLink — Multi-Profile Job Search" role="button" tabindex="0" aria-label="Open case study: JobLink — Multi-Profile Job Search">
@@ -5440,8 +5463,8 @@ body.work-panel-open {
             <p class="wc-desc">A smarter way to find the right opportunities.</p>
           </div>
           <div class="wthumb t3" role="img" aria-label="JobLink app preview">
-            <img src="Public/Images/Profile1.png" alt="">
-            <img src="Public/Images/Home.png" alt="">
+            <img src="Public/Images/work-cards/joblink-profile.png" alt="">
+            <img src="Public/Images/work-cards/joblink-home.png" alt="">
           </div>
       </div>
       <div class="wcard reveal-scale" data-work-url="/work/rover/index.html" data-work-title="Rover.com — Pet Care Marketplace Redesign" role="button" tabindex="0" aria-label="Open case study: Rover.com — Pet Care Marketplace Redesign">
@@ -5823,6 +5846,41 @@ body.work-panel-open {
   </div>
 </section>
 
+<section class="testimonials" id="testimonials" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <h2 class="testimonials-heading" id="testimonials-heading">Kind words</h2>
+    <div class="testimonials-viewport" role="region" aria-label="Client testimonials" tabindex="0">
+      <div class="testimonials-track">
+        <div class="testimonials-list">
+          <article class="testimonial">
+            <div class="testimonial-avatar" aria-hidden="true">J</div>
+            <div class="testimonial-card">
+              <h3 class="testimonial-name">Julieta Bollero Hause</h3>
+              <blockquote class="testimonial-quote">I am absolutely thrilled with the logo and branding redesign that @pauladesign.uxui did for our company! It's given our brand a whole new identity, and we couldn't be happier. Highly recommend her work to others!</blockquote>
+              <p class="testimonial-company">Avilio&amp;Bollero Studio Legale</p>
+            </div>
+          </article>
+          <article class="testimonial">
+            <div class="testimonial-avatar" aria-hidden="true">C</div>
+            <div class="testimonial-card">
+              <h3 class="testimonial-name">che.ciudadaniaitaliana</h3>
+              <blockquote class="testimonial-quote">We want to express our heartfelt gratitude for the exceptional work you've done on redesigning our logo and branding. Your creativity and expertise have transformed our visual identity brilliantly. The new logo perfectly aligns with our company's vision and values. Your attention to detail and dedication to delivering quality results made this collaboration a pleasure. We wholeheartedly recommend your services. Thank you for making our brand shine!</blockquote>
+            </div>
+          </article>
+          <article class="testimonial">
+            <div class="testimonial-avatar" aria-hidden="true">S</div>
+            <div class="testimonial-card">
+              <h3 class="testimonial-name">Sebastian Rivas</h3>
+              <blockquote class="testimonial-quote">Thank you! It turned out excellent!</blockquote>
+              <p class="testimonial-company">Virtual HST</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="cta-scroll-wrap">
   <div class="cta-sticky">
     <section class="cta-section" id="cta">
@@ -6145,32 +6203,6 @@ function initAboutHowWork() {
   requestAnimationFrame(drawConnectors);
 }
 
-const navDropdown = document.querySelector('.nav-dropdown');
-if (navDropdown) {
-  if (window.location.protocol === 'file:') {
-    navDropdown.querySelectorAll('a[data-local-file]').forEach((link) => {
-      link.href = new URL(link.dataset.localFile, document.baseURI).href;
-    });
-  }
-  document.addEventListener('click', (event) => {
-    if (!navDropdown.contains(event.target)) {
-      navDropdown.open = false;
-    } else if (event.target.closest('.nav-dropdown-menu a')) {
-      window.setTimeout(() => { navDropdown.open = false; }, 0);
-    }
-  });
-  navDropdown.addEventListener('focusout', (event) => {
-    if (!navDropdown.contains(event.relatedTarget)) navDropdown.open = false;
-  });
-  navDropdown.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && navDropdown.open) {
-      event.preventDefault();
-      navDropdown.open = false;
-      navDropdown.querySelector('summary').focus();
-    }
-  });
-}
-
 // Stack cards animation — scroll-linked card stack
 function initStackCards() {
   const scrollSpace = document.querySelector('.problems-scroll-space');
@@ -6285,7 +6317,8 @@ function initFigmaSections() {
     about: '#02_About_Me',
     services: '#03_Services',
     playroom: '#04_Playroom',
-    cta: '#05_Contact'
+    testimonials: '#05_Testimonials',
+    cta: '#06_Contact'
   };
   const frames = [...home.querySelectorAll('section')];
   const layoutsKey = 'paux-figma-layout-v1';
@@ -6562,6 +6595,8 @@ function initFigmaSections() {
 }
 
 let lastWorkTrigger = null;
+let workPanelLoadTimer;
+let workPanelCloseTimer;
 const homeWorkPanelCards = [...document.querySelectorAll('#work .wcard[data-work-url]')];
 const homeAssetBase = new URL('.', document.baseURI);
 homeWorkPanelCards.forEach((card) => {
@@ -6590,10 +6625,10 @@ function syncWorkPanelDetails() {
 function setWorkPanelOrigin(panel, card) {
   const rect = card.getBoundingClientRect();
   const top = Math.max(0, Math.min(window.innerHeight, rect.top));
-  const right = Math.max(0, Math.min(window.innerWidth, window.innerWidth - rect.right));
-  const bottom = Math.max(0, Math.min(window.innerHeight, window.innerHeight - rect.bottom));
   const left = Math.max(0, Math.min(window.innerWidth, rect.left));
-  panel.style.setProperty('--work-panel-origin', `${top}px ${right}px ${bottom}px ${left}px`);
+  const width = Math.max(1, Math.min(window.innerWidth, rect.right) - left);
+  const height = Math.max(1, Math.min(window.innerHeight, rect.bottom) - top);
+  panel.style.setProperty('--work-panel-origin', `translate3d(${left}px, ${top}px, 0) scale(${width / window.innerWidth}, ${height / window.innerHeight})`);
 }
 function homeWorkCardForPath(pathname) {
   const match = pathname.match(/^\/work\/([^/]+)\/?$/);
@@ -6608,6 +6643,8 @@ function showHomeWorkPanel(card, trigger = card) {
   const content = document.getElementById('workPanelContent');
   const hero = document.getElementById('workPanelHero');
   if (!panel || !backdrop || !frame || !heading || !content || !hero) return;
+  clearTimeout(workPanelCloseTimer);
+  clearTimeout(workPanelLoadTimer);
   lastWorkTrigger = trigger;
   heading.textContent = card.dataset.workTitle || 'Selected work';
   hero.replaceChildren(...Array.from(card.children, (child) => child.cloneNode(true)));
@@ -6622,35 +6659,25 @@ function showHomeWorkPanel(card, trigger = card) {
   const frameUrl = window.location.protocol === 'file:'
     ? new URL(card.dataset.workUrl.replace(/^\//, ''), window.location.href).href
     : card.dataset.workUrl;
-  if (frameUrl && frame.getAttribute('src') !== frameUrl) frame.src = frameUrl;
-  else syncWorkPanelDetails();
+  if (frame.getAttribute('src') === frameUrl && frame.contentDocument?.querySelector('.cs-hero')) {
+    syncWorkPanelDetails();
+  } else if (frame.getAttribute('src') !== frameUrl) {
+    frame.src = 'about:blank';
+  }
+  panel.classList.add('is-preparing');
   setWorkPanelOrigin(panel, card);
   backdrop.hidden = false;
-  const rect = card.getBoundingClientRect();
-  const cardVisible = rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
-  if (document.startViewTransition && cardVisible && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    card.classList.add('work-transition-source');
-    const transition = document.startViewTransition(() => {
-      card.classList.remove('work-transition-source');
-      document.body.classList.add('work-panel-open');
-      panel.setAttribute('aria-hidden', 'false');
-      backdrop.classList.add('is-open');
-      panel.classList.add('is-open', 'work-transition-target');
-      document.getElementById('workPanelClose')?.focus();
-    });
-    transition.finished.then(() => {
-      panel.classList.remove('work-transition-target');
-    });
-    return;
-  }
   document.body.classList.add('work-panel-open');
   panel.setAttribute('aria-hidden', 'false');
-  requestAnimationFrame(() => {
-    if (!document.body.classList.contains('work-panel-open')) return;
-    backdrop.classList.add('is-open');
-    panel.classList.add('is-open');
-    document.getElementById('workPanelClose')?.focus();
-  });
+  panel.getBoundingClientRect();
+  panel.classList.remove('is-preparing');
+  backdrop.classList.add('is-open');
+  panel.classList.add('is-open');
+  document.getElementById('workPanelClose')?.focus();
+  if (frameUrl && frame.getAttribute('src') !== frameUrl) {
+    const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420;
+    workPanelLoadTimer = window.setTimeout(() => { frame.src = frameUrl; }, delay);
+  }
 }
 function hideHomeWorkPanel() {
   const panel = document.getElementById('workPanel');
@@ -6659,17 +6686,19 @@ function hideHomeWorkPanel() {
   if (!panel || !backdrop || !frame || !panel.classList.contains('is-open')) return;
   const card = homeWorkCardForPath(window.location.pathname) || (lastWorkTrigger instanceof HTMLElement ? lastWorkTrigger.closest('.wcard') : null);
   if (card) setWorkPanelOrigin(panel, card);
+  clearTimeout(workPanelLoadTimer);
   panel.classList.remove('is-open');
   backdrop.classList.remove('is-open');
   panel.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('work-panel-open');
-  window.setTimeout(() => {
+  const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420;
+  workPanelCloseTimer = window.setTimeout(() => {
     if (!panel.classList.contains('is-open')) {
       frame.src = 'about:blank';
       backdrop.hidden = true;
     }
-  }, 500);
-  if (lastWorkTrigger instanceof HTMLElement) lastWorkTrigger.focus();
+  }, delay);
+  if (lastWorkTrigger instanceof HTMLElement) lastWorkTrigger.focus({ preventScroll: true });
 }
 function openWorkPanel(url, title, trigger) {
   const card = homeWorkPanelCards.find((item) => item.dataset.workUrl === url);
@@ -6737,6 +6766,19 @@ function initPlayroom() {
   });
 }
 
+function initTestimonials() {
+  const section = document.getElementById('testimonials');
+  const viewport = section?.querySelector('.testimonials-viewport');
+  const track = section?.querySelector('.testimonials-track');
+  const list = section?.querySelector('.testimonials-list');
+  if (!viewport || !track || !list) return;
+
+  const copy = list.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  track.append(copy);
+  viewport.classList.add('is-animated');
+}
+
 function openExperienceTarget(id) {
   if (id !== 'experience') return;
   const details = document.querySelector('#experience > details');
@@ -6761,8 +6803,7 @@ function initHomeSearch() {
     { group: 'Pages', label: 'Experience', target: 'experience', terms: 'career roles background' },
     { group: 'Pages', label: 'Services', target: 'services', terms: 'ux audit product design web design branding' },
     { group: 'Pages', label: 'Playroom', target: 'playroom', terms: 'more ui designs gallery experiments' },
-    { group: 'Pages', label: 'Contact', target: 'cta', terms: 'email get in touch' },
-    { group: 'Pages', label: 'Open interactive portfolio', href: '/portfolio/', terms: 'portfolio more details' }
+    { group: 'Pages', label: 'Contact', target: 'cta', terms: 'email get in touch' }
   ];
   document.querySelectorAll('#work .wcard[data-work-url]').forEach((card) => {
     commands.push({
@@ -7014,6 +7055,7 @@ function bootHome() {
   initAboutHowWork();
   initDraggableCards('#overview .hero-sticky-notes', '.hero-sticky-note');
   initPlayroom();
+  initTestimonials();
   initHomeSearch();
   if (new URLSearchParams(window.location.search).get('search') === '1') {
     document.getElementById('homeSearchTrigger')?.click();
@@ -7118,17 +7160,6 @@ function initAuditIllustration() {
 
   window.addEventListener('resize', update, { passive: true });
   update();
-})();
-
-// Navbar shrink on scroll
-(() => {
-  const nav = document.getElementById('site-nav');
-  if (!nav) return;
-  const onScroll = () => {
-    nav.classList.toggle('nav--scrolled', window.scrollY > 8);
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
 })();
 
 // ─── AUDIENCE SCROLL STACK ───
